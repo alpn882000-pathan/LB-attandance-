@@ -3,970 +3,1043 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#2563eb">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>मेरी हाज़िरी Pro</title>
+    <title>मेरी हाज़िरी - LB Attendance</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, Arial, sans-serif;
+            font-family: system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background-color: #f1f5f9;
+            color: #0f172a;
         }
         body {
-            background: #f1f5f9;
-            padding: 12px;
-            color: #1e293b;
-            padding-bottom: 30px;
+            padding-bottom: 75px;
         }
         .container {
-            max-width: 520px;
+            width: 100%;
+            max-width: 480px;
             margin: 0 auto;
+            min-height: 100vh;
+            background: #f1f5f9;
+            position: relative;
         }
+
+        /* Top Header */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
-            gap: 8px;
-        }
-        header h1 {
-            font-size: 20px;
-            color: #0f172a;
-        }
-        .header-actions {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-        .btn-invite {
-            background: #0f766e;
-            color: #ffffff;
-            border: none;
-            padding: 7px 11px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 12px;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        #lang-toggle {
-            background: #e2e8f0;
-            border: none;
-            padding: 7px 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 12px;
-            cursor: pointer;
-            color: #0f172a;
-            white-space: nowrap;
-        }
-        .invite-box {
-            display: none;
+            padding: 10px 12px;
             background: #ffffff;
-            border: 1px solid #cbd5e1;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
-        .invite-box.show { display: block; }
-        .invite-box h3 {
-            font-size: 14px;
-            margin-bottom: 6px;
-            color: #0f172a;
-        }
-        .invite-box p {
-            font-size: 12px;
-            color: #475569;
-            margin-bottom: 10px;
-            line-height: 1.45;
-        }
-        .invite-btns {
+        .header-left {
             display: flex;
-            gap: 8px;
+            align-items: center;
+            gap: 10px;
         }
-        .invite-wa {
-            flex: 1;
-            background: #16a34a;
-            color: #fff;
-            text-decoration: none;
-            text-align: center;
-            padding: 9px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .invite-cp {
-            flex: 1;
+        .profile-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
             background: #2563eb;
             color: #fff;
-            border: none;
-            padding: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            overflow: hidden;
+            border: 2px solid #dbeafe;
+            flex-shrink: 0;
+        }
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .app-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .lang-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 5px 8px;
             border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
+            font-size: 11px;
+            font-weight: 700;
+            color: #1e293b;
             cursor: pointer;
         }
-        .reminder-banner {
-            display: none;
-            background: #fef3c7;
-            border: 1px solid #f59e0b;
-            color: #78350f;
-            padding: 10px 12px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            font-size: 13px;
-            line-height: 1.45;
+        .notify-btn {
+            position: relative;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
         }
-        .reminder-banner.show {
+        .notify-badge {
+            position: absolute;
+            top: 4px;
+            right: 5px;
+            width: 7px;
+            height: 7px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+
+        /* Views */
+        .view { display: none; padding: 12px; }
+        .view.active { display: block; }
+
+        /* Date Card */
+        .date-card {
+            background: #ffffff;
+            padding: 10px 12px;
+            border-radius: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
-        .reminder-btn {
-            background: #d97706;
-            color: #fff;
-            border: none;
-            padding: 7px 10px;
-            border-radius: 7px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .date-bar {
-            background: #fff;
-            padding: 10px 12px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-        }
-        .date-bar label {
-            font-weight: bold;
+        .date-label {
+            font-weight: 700;
             font-size: 14px;
-            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-        .date-bar input[type="date"] {
-            padding: 6px 10px;
+        .date-input {
+            padding: 6px 8px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            color: #2563eb;
+            font-size: 13px;
+            font-weight: 600;
             background: #f8fafc;
+            color: #0f172a;
         }
-        .stats-grid, .money-grid {
+
+        /* 6 Stats Grid */
+        .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
-        .money-grid { margin-bottom: 14px; }
-        .stat-card {
+        .stat-box {
             background: #ffffff;
-            padding: 10px 6px;
-            border-radius: 10px;
+            padding: 10px 4px;
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
-        .stat-card span {
-            display: block;
-            font-size: 18px;
-            font-weight: bold;
-            color: #2563eb;
+        .stat-val {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 2px;
         }
-        .stat-card p {
+        .stat-label {
             font-size: 11px;
             color: #64748b;
-            margin-top: 3px;
-            font-weight: bold;
+            font-weight: 600;
         }
-        .stat-card.money span { color: #16a34a; font-size: 16px; }
-        .stat-card.expense span { color: #dc2626; font-size: 16px; }
-        .stat-card.balance span { color: #7c3aed; font-size: 16px; }
+        .text-blue { color: #2563eb; }
+        .text-green { color: #16a34a; }
+        .text-orange { color: #ea580c; }
+        .text-red { color: #dc2626; }
 
-        .btn-row {
-            display: flex;
+        /* Action Buttons */
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 8px;
             margin-bottom: 12px;
         }
-        .btn-add {
-            flex: 1;
+        .btn-blue {
             background: #2563eb;
-            color: #ffffff;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .btn-exp {
-            flex: 1;
-            background: #ea580c;
-            color: #ffffff;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .form-box {
-            display: none;
-            background: #ffffff;
-            padding: 14px;
-            border-radius: 10px;
-            margin-bottom: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .form-box.show { display: block; }
-        .form-box h3 {
-            font-size: 15px;
-            margin-bottom: 10px;
-            color: #0f172a;
-        }
-        .form-box input, .form-box select {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            background: #fff;
-        }
-        .form-btns {
-            display: flex;
-            gap: 8px;
-        }
-        .btn-save {
-            flex: 1;
-            background: #16a34a;
             color: #fff;
             border: none;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: bold;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
         }
-        .btn-cancel {
-            flex: 1;
-            background: #e2e8f0;
-            color: #334155;
+        .btn-orange {
+            background: #ea580c;
+            color: #fff;
             border: none;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: bold;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
         }
+
+        /* Worker Card */
         .worker-card {
             background: #ffffff;
+            border-radius: 14px;
             padding: 12px;
-            border-radius: 10px;
             margin-bottom: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
         }
         .worker-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
+            align-items: flex-start;
+            margin-bottom: 10px;
             gap: 6px;
         }
-        .worker-info h3 { font-size: 16px; color: #0f172a; }
-        .worker-info p { font-size: 12px; color: #64748b; margin-top: 2px; }
-        .top-tools {
+        .worker-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .worker-meta {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .worker-actions {
             display: flex;
             gap: 5px;
-            flex-wrap: wrap;
-        }
-        .tool-btn {
-            border: none;
-            background: #f1f5f9;
-            padding: 6px 8px;
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
             align-items: center;
+            flex-shrink: 0;
         }
-        .tool-btn.call { background: #fef9c3; color: #854d0e; font-weight: bold; }
-        .tool-btn.wa { background: #dcfce7; color: #166534; font-weight: bold; }
-        .tool-btn.cp { background: #e0f2fe; color: #075985; font-weight: bold; }
-        .actions {
+        .chip-btn {
+            border: none;
+            padding: 5px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .chip-call { background: #fef3c7; color: #b45309; }
+        .chip-hisab { background: #dcfce7; color: #15803d; }
+        .chip-del { background: #f1f5f9; color: #dc2626; padding: 5px 8px; }
+
+        /* Attendance Buttons */
+        .att-row {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 5px;
+            margin-bottom: 10px;
         }
-        .actions button {
-            padding: 9px 4px;
-            border: none;
+        .att-btn {
+            border: 1px solid #e2e8f0;
+            padding: 8px 0;
             border-radius: 8px;
-            font-weight: bold;
-            font-size: 12px;
+            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
+            background: #f8fafc;
+            color: #334155;
         }
-        .btn-a { background: #fee2e2; color: #991b1b; }
-        .btn-a.active { background: #dc2626; color: #fff; }
-        .btn-hd { background: #fef3c7; color: #92400e; }
-        .btn-hd.active { background: #f59e0b; color: #fff; }
-        .btn-p { background: #dcfce7; color: #166534; }
-        .btn-p.active { background: #16a34a; color: #fff; }
-        .btn-15 { background: #dbeafe; color: #1e40af; }
-        .btn-15.active { background: #2563eb; color: #fff; }
-        .btn-2 { background: #ede9fe; color: #5b21b6; }
-        .btn-2.active { background: #7c3aed; color: #fff; }
+        .att-btn.a-bg { background: #fee2e2; color: #991b1b; }
+        .att-btn.half-bg { background: #fef3c7; color: #92400e; }
+        .att-btn.one-bg { background: #dcfce7; color: #166534; }
+        .att-btn.onehalf-bg { background: #dbeafe; color: #1e40af; }
+        .att-btn.two-bg { background: #f3e8ff; color: #6b21a8; }
+        .att-btn.selected {
+            background: #2563eb !important;
+            color: #ffffff !important;
+            border-color: #1d4ed8 !important;
+        }
 
-        .worker-summary {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed #e2e8f0;
+        .worker-footer {
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 6px;
-            font-size: 12px;
-            color: #334155;
-            font-weight: bold;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 8px;
+            font-size: 11px;
+            font-weight: 700;
         }
-        .empty {
-            text-align: center;
-            color: #64748b;
-            padding: 20px;
-            font-size: 14px;
-            background: #fff;
-            border-radius: 10px;
-        }
-        .history-section, .backup-section {
-            margin-top: 14px;
-            background: #fff;
-            padding: 12px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-        }
-        .history-section h3, .backup-section h3 {
-            font-size: 14px;
+
+        /* Panels */
+        .panel-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 12px 14px;
             margin-bottom: 10px;
-            color: #0f172a;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
-        .exp-item {
+        .menu-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 0;
+            padding: 12px 0;
             border-bottom: 1px solid #f1f5f9;
-            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
         }
-        .exp-item:last-child { border-bottom: none; }
-        .backup-btns {
-            display: flex;
-            gap: 8px;
-        }
-        .backup-btns button {
-            flex: 1;
-            padding: 9px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
+        .menu-row:last-child { border-bottom: none; }
+        .invite-btn {
+            background: #16a34a;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
             border-radius: 8px;
+            font-weight: 700;
             font-size: 12px;
-            font-weight: bold;
-            color: #334155;
             cursor: pointer;
         }
-        .backup-status {
-            margin-top: 8px;
-            font-size: 12px;
+
+        /* Small Footer (Backup & Contact Us) */
+        .mini-footer {
+            text-align: center;
+            padding: 14px 10px 10px;
+            font-size: 11px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            margin: 10px 12px 0;
+        }
+        .mini-footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .mini-footer-btn {
+            background: none;
+            border: none;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        .mini-footer-contact {
+            font-size: 11px;
             color: #475569;
-            font-weight: bold;
+            line-height: 1.5;
         }
-        .backup-file-box {
+        .mini-footer-contact a {
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Bottom Navigation (4 Tabs) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-around;
+            padding: 7px 0 9px;
+            z-index: 100;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 25%;
+        }
+        .nav-btn.active { color: #2563eb; font-weight: 800; }
+        .nav-icon { font-size: 19px; }
+
+        /* Modals */
+        .modal {
             display: none;
-            margin-top: 8px;
-            background: #ecfdf5;
-            border: 1px solid #10b981;
-            color: #065f46;
-            padding: 8px 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            line-height: 1.45;
-            word-break: break-all;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 200;
         }
-        .backup-file-box.show { display: block; }
-        .backup-tip {
-            margin-top: 8px;
-            background: #f8fafc;
-            border-left: 3px solid #2563eb;
-            padding: 8px 10px;
-            border-radius: 6px;
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 360px;
+        }
+        .form-group { margin-bottom: 10px; }
+        .form-group label {
+            display: block;
             font-size: 12px;
-            color: #334155;
-            line-height: 1.45;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <!-- Top Header -->
     <header>
-        <h1 id="title">मेरी हाज़िरी</h1>
-        <div class="header-actions">
-            <button id="btn-invite" class="btn-invite" type="button">📩 Invite</button>
-            <button id="lang-toggle" type="button">English / हिंदी</button>
+        <div class="header-left">
+            <div class="profile-avatar" id="openProfileBtn" title="प्रोफ़ाइल देखें">A</div>
+            <div class="app-title" id="appTitle">मेरी हाज़िरी</div>
+        </div>
+        <div class="header-right">
+            <button class="lang-btn" onclick="toggleLang()">English / हिंदी</button>
+            <button class="notify-btn" onclick="openNotifications()">
+                🔔
+                <span class="notify-badge" id="notifyBadge"></span>
+            </button>
         </div>
     </header>
 
-    <div id="invite-box" class="invite-box">
-        <h3 id="invite-title">साथियों को इनवाइट भेजें</h3>
-        <p id="invite-desc">WhatsApp पर निमंत्रण संदेश भेजें या कॉपी करें। (यदि यह पेज किसी वेब लिंक पर खुला है, तो लिंक भी साथ जाएगा।)</p>
-        <div class="invite-btns">
-            <a id="invite-wa-link" class="invite-wa" href="#" target="_blank" rel="noopener noreferrer">📲 WhatsApp</a>
-            <button id="invite-cp-btn" class="invite-cp" type="button">📋 कॉपी करें</button>
+    <!-- 1. HOME VIEW -->
+    <div class="view active" id="view-home">
+        <div class="date-card">
+            <div class="date-label">📅 <span id="lblDate">तारीख चुनें:</span></div>
+            <input type="date" class="date-input" id="selectedDate" onchange="renderAll()">
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-val text-blue" id="statWorkers">0</div>
+                <div class="stat-label" id="lblWorkers">मज़दूर</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val text-blue" id="statPresent">0</div>
+                <div class="stat-label" id="lblPresent">आज हाज़िर</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val text-blue" id="statTotalDays">0</div>
+                <div class="stat-label" id="lblTotalDays">कुल दिहाड़ी</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val text-green" id="statEarned">₹0</div>
+                <div class="stat-label" id="lblEarned">कुल पैसा</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val text-orange" id="statExpense">₹0</div>
+                <div class="stat-label" id="lblExpense">कुल खर्ची</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val text-blue" id="statBalance">₹0</div>
+                <div class="stat-label" id="lblBalance">बाकी पैसा</div>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <button class="btn-blue" onclick="openAddWorkerModal()" id="btnAddWorker">+ मज़दूर जोड़ें</button>
+            <button class="btn-orange" onclick="openAddKharchiModal()" id="btnAddKharchi">+ खर्ची जोड़ें</button>
+        </div>
+
+        <div id="workerList"></div>
+    </div>
+
+    <!-- 2. HISTORY VIEW -->
+    <div class="view" id="view-history">
+        <h3 style="margin-bottom: 10px; font-size: 16px;">📋 पुराना रिकॉर्ड (हिस्ट्री)</h3>
+        <div id="historyContainer"></div>
+    </div>
+
+    <!-- 3. INBOX VIEW -->
+    <div class="view" id="view-inbox">
+        <h3 style="margin-bottom: 10px; font-size: 16px;">💬 इनबॉक्स व सहायता</h3>
+        <div class="panel-card">
+            <div class="menu-row" onclick="window.location.href='https://wa.me/918560058101'">
+                <div>
+                    <div>एडमिन से WhatsApp चैट करें</div>
+                    <div style="font-size:11px; color:#64748b;">तुरंत संदेश भेजें</div>
+                </div>
+                <span>➡️</span>
+            </div>
+            <div class="menu-row" onclick="window.location.href='tel:8560058101'">
+                <div>
+                    <div>📞 कॉल करें (Call Support)</div>
+                    <div style="font-size:11px; color:#64748b;">+91 8560058101</div>
+                </div>
+                <span>➡️</span>
+            </div>
+            <div class="menu-row" onclick="window.location.href='mailto:alpn882000@gmail.com'">
+                <div>
+                    <div>✉️ ईमेल करें (Email Support)</div>
+                    <div style="font-size:11px; color:#64748b;">alpn882000@gmail.com</div>
+                </div>
+                <span>➡️</span>
+            </div>
         </div>
     </div>
 
-    <div id="reminder-banner" class="reminder-banner">
-        <div id="reminder-text">⚠️ बैकअप लिए काफी समय हो गया है। फोन सुरक्षित रखने के लिए बैकअप सेव कर लें।</div>
-        <button id="reminder-backup-btn" class="reminder-btn">अभी सेव करें</button>
-    </div>
-
-    <div class="date-bar">
-        <label id="lbl-date">📅 तारीख चुनें:</label>
-        <input type="date" id="date-picker">
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <span id="total-workers">0</span>
-            <p id="lbl-w">मजदूर</p>
-        </div>
-        <div class="stat-card">
-            <span id="present-count">0</span>
-            <p id="lbl-p">आज हाज़िर</p>
-        </div>
-        <div class="stat-card">
-            <span id="total-days">0</span>
-            <p id="lbl-td">कुल दिहाड़ी</p>
-        </div>
-    </div>
-
-    <div class="money-grid">
-        <div class="stat-card money">
-            <span id="total-wage">₹0</span>
-            <p id="lbl-tw">कुल पैसा</p>
-        </div>
-        <div class="stat-card expense">
-            <span id="total-exp">₹0</span>
-            <p id="lbl-te">कुल खर्ची</p>
-        </div>
-        <div class="stat-card balance">
-            <span id="total-bal">₹0</span>
-            <p id="lbl-tb">बाकी पैसा</p>
-        </div>
-    </div>
-
-    <div class="btn-row">
-        <button id="open-add-btn" class="btn-add">+ मजदूर जोड़ें</button>
-        <button id="open-exp-btn" class="btn-exp">+ खर्ची जोड़ें</button>
-    </div>
-
-    <!-- Add / Edit Worker Form -->
-    <div id="add-form" class="form-box">
-        <h3 id="form-w-title">नया मजदूर जोड़ें</h3>
-        <input type="hidden" id="edit-worker-id">
-        <input type="text" id="worker-name" placeholder="मजदूर का नाम / Worker Name">
-        <input type="number" id="worker-wage" placeholder="रोज़ की मज़दूरी (₹) - खाली छोड़ सकते हैं">
-        <input type="tel" id="worker-phone" placeholder="मोबाइल नंबर / Phone (खाली छोड़ सकते हैं)">
-        <div class="form-btns">
-            <button id="save-btn" class="btn-save">सेव करें</button>
-            <button id="cancel-btn" class="btn-cancel">रद्द करें</button>
+    <!-- 4. MORE VIEW -->
+    <div class="view" id="view-more">
+        <h3 style="margin-bottom: 10px; font-size: 16px;">⚙️ मोर (सेटिंग्स व टूल्स)</h3>
+        <div class="panel-card">
+            <div class="menu-row">
+                <div>
+                    <div>📩 इनवाइट करें (Invite)</div>
+                    <div style="font-size:11px; color:#64748b;">ऐप का लिंक शेयर करें</div>
+                </div>
+                <button class="invite-btn" onclick="shareInvite()">इनवाइट</button>
+            </div>
+            <div class="menu-row" onclick="backupData()">
+                <div>
+                    <div>💾 डेटा बैकअप लें (JSON)</div>
+                    <div style="font-size:11px; color:#64748b;">सभी रिकॉर्ड सुरक्षित करें</div>
+                </div>
+                <span>⬇️</span>
+            </div>
+            <div class="menu-row" onclick="document.getElementById('importFile').click()">
+                <div>
+                    <div>📂 बैकअप वापस लाएं (Restore)</div>
+                    <div style="font-size:11px; color:#64748b;">पुरानी फाइल से डेटा लोड करें</div>
+                </div>
+                <span>⬆️</span>
+            </div>
+            <div class="menu-row" onclick="document.getElementById('profileModal').classList.add('active')">
+                <div>
+                    <div>👤 प्रोफ़ाइल सेटिंग</div>
+                    <div style="font-size:11px; color:#64748b;">नाम व फ़ोटो बदलें</div>
+                </div>
+                <span>➡️</span>
+            </div>
+            <div class="menu-row" onclick="clearAllData()">
+                <div style="color:#dc2626;">🗑️ सारा डेटा रीसेट करें</div>
+                <span>⚠️</span>
+            </div>
         </div>
     </div>
 
-    <!-- Add Kharchi / Expense Form -->
-    <div id="exp-form" class="form-box">
-        <h3 id="form-e-title">खर्ची / एडवांस लिखें</h3>
-        <select id="exp-worker"></select>
-        <input type="number" id="exp-amount" placeholder="रकम (₹) / Amount">
-        <input type="text" id="exp-note" placeholder="वजह (जैसे: खाना, चाय, एडवांस)">
-        <div class="form-btns">
-            <button id="save-exp-btn" class="btn-save">सेव करें</button>
-            <button id="cancel-exp-btn" class="btn-cancel">रद्द करें</button>
+    <!-- Small Footer: Backup & Contact Us -->
+    <div class="mini-footer">
+        <div class="mini-footer-links">
+            <button class="mini-footer-btn" onclick="backupData()">💾 बैकअप लें</button>
+            <span>•</span>
+            <button class="mini-footer-btn" onclick="document.getElementById('importFile').click()">📂 रिस्टोर करें</button>
+            <span>•</span>
+            <button class="mini-footer-btn" onclick="document.getElementById('contactModal').classList.add('active')">📞 Contact Us</button>
+        </div>
+        <div id="lastBackupText" style="font-size:10px; color:#94a3b8; margin-bottom:4px;">आखिरी बैकअप: अभी तक नहीं लिया गया</div>
+        <div class="mini-footer-contact">
+            Creator: <strong>Afjal Pathan</strong> |
+            <a href="tel:8560058101">8560058101</a> |
+            <a href="mailto:alpn882000@gmail.com">alpn882000@gmail.com</a>
         </div>
     </div>
+    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="restoreBackup(event)">
+</div>
 
-    <div id="worker-list"></div>
-
-    <div class="history-section">
-        <h3 id="lbl-exp-hist">खर्ची / एडवांस की हिस्ट्री</h3>
-        <div id="exp-list"></div>
-    </div>
-
-    <div class="backup-section">
-        <h3 id="lbl-backup">डेटा बैकअप और सुरक्षा</h3>
-        <div class="backup-btns">
-            <button id="btn-export">⬇️ बैकअप सेव करें</button>
-            <button id="btn-import">⬆️ बैकअप वापस लाएं</button>
+<!-- Modals -->
+<div class="modal" id="contactModal">
+    <div class="modal-content">
+        <h3>📞 संपर्क करें (Contact Us)</h3>
+        <p style="font-size:12px; color:#475569; margin:8px 0 12px;">किसी भी समस्या या मदद के लिए आप सीधे संपर्क कर सकते हैं:</p>
+        <div style="background:#f8fafc; padding:10px; border-radius:8px; font-size:13px; line-height:1.8; margin-bottom:12px;">
+            <div><strong>नाम:</strong> Afjal Pathan</div>
+            <div><strong>मोबाइल:</strong> <a href="tel:8560058101" style="color:#2563eb; text-decoration:none;">+91 8560058101</a></div>
+            <div><strong>ईमेल:</strong> <a href="mailto:alpn882000@gmail.com" style="color:#2563eb; text-decoration:none;">alpn882000@gmail.com</a></div>
         </div>
-        <div id="backup-status" class="backup-status">आखिरी बैकअप: अभी तक नहीं लिया गया</div>
-        <div id="backup-file-box" class="backup-file-box"></div>
-        <div id="backup-tip" class="backup-tip">
-            💡 <strong>सलाह:</strong> बैकअप फ़ाइल (.json) डाउनलोड करके WhatsApp या Google Drive में सुरक्षित रखें। फोन बदलने पर नए फोन में "बैकअप वापस लाएं" दबाकर यही फ़ाइल चुनें।
-        </div>
-        <input type="file" id="import-file" accept=".json" style="display:none;">
+        <button class="btn-blue" style="width:100%;" onclick="window.location.href='https://wa.me/918560058101'">WhatsApp पर मैसेज करें</button>
+        <button onclick="closeModal('contactModal')" style="width:100%; border:none; background:none; padding:10px; color:#64748b; margin-top:4px;">बंद करें</button>
     </div>
 </div>
 
+<div class="modal" id="profileModal">
+    <div class="modal-content">
+        <h3>मेरी प्रोफ़ाइल</h3>
+        <div class="form-group" style="margin-top:10px;">
+            <label>नाम</label>
+            <input type="text" class="form-control" id="profName" value="Afjal Pathan">
+        </div>
+        <div class="form-group">
+            <label>फ़ोटो लिंक (वैकल्पिक)</label>
+            <input type="text" class="form-control" id="profImg" placeholder="Image URL">
+        </div>
+        <button class="btn-blue" style="width:100%;" onclick="saveProfile()">सेव करें</button>
+        <button onclick="closeModal('profileModal')" style="width:100%; border:none; background:none; padding:10px; color:#64748b; margin-top:4px;">बंद करें</button>
+    </div>
+</div>
+
+<div class="modal" id="workerModal">
+    <div class="modal-content">
+        <h3>नया मज़दूर जोड़ें</h3>
+        <div class="form-group" style="margin-top:10px;">
+            <label>नाम</label>
+            <input type="text" class="form-control" id="wName" placeholder="जैसे: रहीम खान">
+        </div>
+        <div class="form-group">
+            <label>मोबाइल नंबर</label>
+            <input type="tel" class="form-control" id="wPhone" placeholder="10 अंकों का नंबर">
+        </div>
+        <div class="form-group">
+            <label>दैनिक मज़दूरी (₹)</label>
+            <input type="number" class="form-control" id="wWage" placeholder="700">
+        </div>
+        <button class="btn-blue" style="width:100%;" onclick="saveWorker()">जोड़ें</button>
+        <button onclick="closeModal('workerModal')" style="width:100%; border:none; background:none; padding:10px; color:#64748b; margin-top:4px;">बंद करें</button>
+    </div>
+</div>
+
+<div class="modal" id="kharchiModal">
+    <div class="modal-content">
+        <h3>खर्ची जोड़ें</h3>
+        <div class="form-group" style="margin-top:10px;">
+            <label>मज़दूर चुनें</label>
+            <select class="form-control" id="kWorker"></select>
+        </div>
+        <div class="form-group">
+            <label>रकम (₹)</label>
+            <input type="number" class="form-control" id="kAmount" placeholder="500">
+        </div>
+        <button class="btn-orange" style="width:100%;" onclick="saveKharchi()">खर्ची सेव करें</button>
+        <button onclick="closeModal('kharchiModal')" style="width:100%; border:none; background:none; padding:10px; color:#64748b; margin-top:4px;">बंद करें</button>
+    </div>
+</div>
+
+<!-- Bottom Navigation Bar (4 Options) -->
+<nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('view-home', this)">
+        <span class="nav-icon">🏠</span>
+        <span>होम</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('view-history', this)">
+        <span class="nav-icon">📋</span>
+        <span>हिस्ट्री</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('view-inbox', this)">
+        <span class="nav-icon">💬</span>
+        <span>इनबॉक्स</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('view-more', this)">
+        <span class="nav-icon">⚙️</span>
+        <span>मोर</span>
+    </button>
+</nav>
+
 <script>
-    let workers = JSON.parse(localStorage.getItem('workers_list')) || [];
-    let attendance = JSON.parse(localStorage.getItem('attendance_records')) || [];
-    let expenses = JSON.parse(localStorage.getItem('expenses_records')) || [];
-    let lastBackupTime = localStorage.getItem('last_backup_time') || '';
-    let lastBackupFileName = localStorage.getItem('last_backup_file') || '';
-    let isHindi = true;
+    const defaultWorkers = [
+        { id: 1, name: "Shahnawaz", wage: 700, phone: "9798131883", kharchi: 5000, attendance: {} },
+        { id: 2, name: "Afzal Pathan", wage: 1000, phone: "8560058101", kharchi: 0, attendance: {} }
+    ];
 
-    const datePicker = document.getElementById('date-picker');
-    const today = new Date();
-    const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
-    datePicker.value = localDate;
+    let workers = JSON.parse(localStorage.getItem('lb_att_workers')) || defaultWorkers;
+    const dateInput = document.getElementById('selectedDate');
+    dateInput.value = new Date().toISOString().split('T')[0];
 
-    const addForm = document.getElementById('add-form');
-    const expForm = document.getElementById('exp-form');
-    const inviteBox = document.getElementById('invite-box');
-    const workerList = document.getElementById('worker-list');
-    const expList = document.getElementById('exp-list');
-    const expWorkerSelect = document.getElementById('exp-worker');
-    const reminderBanner = document.getElementById('reminder-banner');
-    const backupFileBox = document.getElementById('backup-file-box');
+    let isEng = false;
 
-    const statusValue = { 'A': 0, 'HD': 0.5, 'P': 1, '1.5': 1.5, '2': 2 };
-
-    function save() {
-        localStorage.setItem('workers_list', JSON.stringify(workers));
-        localStorage.setItem('attendance_records', JSON.stringify(attendance));
-        localStorage.setItem('expenses_records', JSON.stringify(expenses));
+    function saveData() {
+        localStorage.setItem('lb_att_workers', JSON.stringify(workers));
     }
 
-    function cleanPhone(raw) {
-        return String(raw || '').replace(/[^0-9+]/g, '');
-    }
-
-    function getShareablePageUrl() {
-        const href = window.location.href || '';
-        if (href.startsWith('http://') || href.startsWith('https://')) {
-            return href;
+    function updateBackupText() {
+        const last = localStorage.getItem('lb_last_backup');
+        const el = document.getElementById('lastBackupText');
+        if (last) {
+            el.textContent = isEng ? `Last backup: ${last}` : `आखिरी बैकअप: ${last}`;
         }
-        return '';
     }
 
-    function getInviteMessage() {
-        const url = getShareablePageUrl();
-        if (isHindi) {
-            return url
-                ? `नमस्ते! हाज़िरी और खर्ची/एडवांस का आसान हिसाब रखने के लिए "मेरी हाज़िरी" इस्तेमाल करें:\n${url}`
-                : `नमस्ते! हाज़िरी और खर्ची/एडवांस का आसान हिसाब रखने के लिए "मेरी हाज़िरी" टूल आज़माएं।`;
+    function switchTab(viewId, btn) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+        btn.classList.add('active');
+        if (viewId === 'view-history') renderHistory();
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+    }
+
+    document.getElementById('openProfileBtn').addEventListener('click', () => {
+        document.getElementById('profileModal').classList.add('active');
+    });
+
+    function saveProfile() {
+        const name = document.getElementById('profName').value.trim();
+        const img = document.getElementById('profImg').value.trim();
+        const avatar = document.getElementById('openProfileBtn');
+        if (img) {
+            avatar.innerHTML = `<img src="${img}" alt="Profile">`;
+        } else if (name) {
+            avatar.textContent = name.charAt(0).toUpperCase();
         }
-        return url
-            ? `Hello! Try "My Attendance" to easily track attendance, wages, and kharchi/advance:\n${url}`
-            : `Hello! Try "My Attendance" to easily track attendance, wages, and kharchi/advance.`;
+        closeModal('profileModal');
     }
 
-    function updateInviteUI() {
-        const msg = getInviteMessage();
-        const waLink = document.getElementById('invite-wa-link');
-        waLink.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
-
-        document.getElementById('btn-invite').textContent = isHindi ? '📩 इनवाइट' : '📩 Invite';
-        document.getElementById('invite-title').textContent = isHindi ? 'साथियों को इनवाइट भेजें' : 'Invite Others';
-        document.getElementById('invite-desc').textContent = isHindi
-            ? 'WhatsApp पर निमंत्रण संदेश भेजें या कॉपी करें। (यदि यह पेज किसी वेब लिंक पर खुला है, तो लिंक भी साथ जाएगा।)'
-            : 'Send or copy the invite message for WhatsApp. (If opened on a web link, the link is included.)';
-        document.getElementById('invite-wa-link').textContent = isHindi ? '📲 WhatsApp' : '📲 WhatsApp';
-        document.getElementById('invite-cp-btn').textContent = isHindi ? '📋 कॉपी करें' : '📋 Copy';
+    function openAddWorkerModal() {
+        document.getElementById('workerModal').classList.add('active');
     }
 
-    function callWorker(rawPhone) {
-        const phone = cleanPhone(rawPhone);
-        if (!phone) return;
-        try {
-            window.location.href = 'tel:' + phone;
-        } catch (err) {}
-        setTimeout(() => {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(phone).catch(() => {});
-            }
-            alert(isHindi
-                ? `नंबर: ${phone}\nअगर कॉल स्क्रीन अपने आप नहीं खुली, तो नंबर कॉपी हो गया है — डायलर में पेस्ट करके कॉल करें।`
-                : `Number: ${phone}\nIf dialer didn't open automatically, the number is copied — paste it in your dialer.`);
-        }, 450);
-    }
-
-    function updateBackupUI() {
-        const statusEl = document.getElementById('backup-status');
-        const reminderTextEl = document.getElementById('reminder-text');
-        const hasAnyData = workers.length > 0 || attendance.length > 0 || expenses.length > 0;
-
-        if (lastBackupFileName) {
-            backupFileBox.classList.add('show');
-            backupFileBox.innerHTML = isHindi
-                ? `📁 <strong>फ़ाइल का नाम:</strong> ${lastBackupFileName}<br>📍 <strong>जगह:</strong> फोन का <strong>Downloads</strong> फ़ोल्डर (या ब्राउज़र के Downloads में देखें)`
-                : `📁 <strong>File Name:</strong> ${lastBackupFileName}<br>📍 <strong>Location:</strong> Phone <strong>Downloads</strong> folder (or browser Downloads)`;
-        } else {
-            backupFileBox.classList.remove('show');
-            backupFileBox.innerHTML = '';
-        }
-
-        if (!lastBackupTime) {
-            statusEl.textContent = isHindi
-                ? 'आखिरी बैकअप: अभी तक नहीं लिया गया'
-                : 'Last Backup: Not taken yet';
-            if (hasAnyData) {
-                reminderTextEl.textContent = isHindi
-                    ? '⚠️ आपने अभी तक बैकअप नहीं लिया है। फोन खराब होने पर डेटा बचाने के लिए बैकअप सेव करें।'
-                    : '⚠️ You have not taken a backup yet. Save a backup to protect your data.';
-                reminderBanner.classList.add('show');
-            } else {
-                reminderBanner.classList.remove('show');
-            }
+    function saveWorker() {
+        const name = document.getElementById('wName').value.trim();
+        const phone = document.getElementById('wPhone').value.trim();
+        const wage = Number(document.getElementById('wWage').value) || 0;
+        if (!name || wage <= 0) {
+            alert('कृपया सही नाम और मज़दूरी लिखें।');
             return;
         }
+        workers.push({ id: Date.now(), name, phone, wage, kharchi: 0, attendance: {} });
+        saveData();
+        document.getElementById('wName').value = '';
+        document.getElementById('wPhone').value = '';
+        document.getElementById('wWage').value = '';
+        closeModal('workerModal');
+        renderAll();
+    }
 
-        const backupDate = new Date(lastBackupTime);
-        const formatted = backupDate.toLocaleString(isHindi ? 'hi-IN' : 'en-IN', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
-        });
-
-        statusEl.textContent = isHindi
-            ? `आखिरी बैकअप: ${formatted}`
-            : `Last Backup: ${formatted}`;
-
-        const daysPassed = (Date.now() - backupDate.getTime()) / (1000 * 60 * 60 * 24);
-        if (hasAnyData && daysPassed >= 7) {
-            reminderTextEl.textContent = isHindi
-                ? '⚠️ आखिरी बैकअप को 7 दिन से ज़्यादा हो गए हैं। नया हिसाब सुरक्षित रखने के लिए बैकअप सेव करें।'
-                : '⚠️ It has been over 7 days since your last backup. Save a fresh backup now.';
-            reminderBanner.classList.add('show');
-        } else {
-            reminderBanner.classList.remove('show');
+    function deleteWorker(id) {
+        if (confirm('क्या आप इस मज़दूर को हटाना चाहते हैं?')) {
+            workers = workers.filter(w => w.id !== id);
+            saveData();
+            renderAll();
         }
     }
 
-    function exportBackup() {
-        const now = new Date();
-        const stamp = `${now.getHours().toString().padStart(2, '0')}-${now.getMinutes().toString().padStart(2, '0')}`;
-        const fileName = `attendance_backup_${localDate}_${stamp}.json`;
-
-        const payload = {
-            app: 'LB_Attendance_Pro',
-            version: 1,
-            exportedAt: now.toISOString(),
-            workers,
-            attendance,
-            expenses
-        };
-        const data = JSON.stringify(payload);
-        const blob = new Blob([data], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        a.click();
-        URL.revokeObjectURL(url);
-
-        lastBackupTime = now.toISOString();
-        lastBackupFileName = fileName;
-        localStorage.setItem('last_backup_time', lastBackupTime);
-        localStorage.setItem('last_backup_file', lastBackupFileName);
-        updateBackupUI();
+    function openAddKharchiModal() {
+        const sel = document.getElementById('kWorker');
+        sel.innerHTML = workers.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
+        document.getElementById('kharchiModal').classList.add('active');
     }
 
-    function mark(id, status) {
-        const selectedDate = datePicker.value;
-        const idx = attendance.findIndex(r => r.id === id && r.date === selectedDate);
-        if (idx > -1) {
-            attendance[idx].status = status;
-        } else {
-            attendance.push({ id, date: selectedDate, status });
+    function saveKharchi() {
+        const id = Number(document.getElementById('kWorker').value);
+        const amt = Number(document.getElementById('kAmount').value) || 0;
+        const w = workers.find(x => x.id === id);
+        if (w && amt > 0) {
+            w.kharchi = (w.kharchi || 0) + amt;
+            saveData();
+            document.getElementById('kAmount').value = '';
+            closeModal('kharchiModal');
+            renderAll();
         }
-        save();
-        render();
     }
 
-    function editWorker(id) {
-        const w = workers.find(wk => wk.id === id);
+    function markAtt(id, val) {
+        const dt = dateInput.value;
+        const w = workers.find(x => x.id === id);
         if (!w) return;
-        document.getElementById('edit-worker-id').value = w.id;
-        document.getElementById('worker-name').value = w.name;
-        document.getElementById('worker-wage').value = w.wage;
-        document.getElementById('worker-phone').value = w.phone || '';
-        document.getElementById('form-w-title').textContent = isHindi ? 'मजदूर की जानकारी बदलें' : 'Edit Worker';
-        expForm.classList.remove('show');
-        addForm.classList.add('show');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!w.attendance) w.attendance = {};
+        w.attendance[dt] = val;
+        saveData();
+        renderAll();
     }
 
-    function removeWorker(id) {
-        const w = workers.find(wk => wk.id === id);
-        const msg = isHindi
-            ? `क्या आप "${w ? w.name : ''}" और उनका सारा हिसाब हटाना चाहते हैं?`
-            : `Delete "${w ? w.name : ''}" and all their records?`;
-        if (!confirm(msg)) return;
-        workers = workers.filter(wk => wk.id !== id);
-        attendance = attendance.filter(r => r.id !== id);
-        expenses = expenses.filter(e => e.workerId !== id);
-        save();
-        render();
-    }
-
-    function removeExpense(expId) {
-        const msg = isHindi ? 'क्या यह खर्ची हटाना चाहते हैं?' : 'Delete this expense?';
-        if (!confirm(msg)) return;
-        expenses = expenses.filter(e => e.id !== expId);
-        save();
-        render();
-    }
-
-    function getSummaryText(id) {
-        const w = workers.find(wk => wk.id === id);
-        if (!w) return '';
-        const wDays = attendance
-            .filter(r => r.id === w.id)
-            .reduce((sum, r) => sum + (statusValue[r.status] || 0), 0);
-        const wWage = wDays * Number(w.wage);
-        const wExp = expenses
-            .filter(e => e.workerId === w.id)
-            .reduce((sum, e) => sum + Number(e.amount), 0);
-        const wBal = wWage - wExp;
-
-        return isHindi
-            ? `हाज़िरी हिसाब - ${w.name}\nरोज़ की दिहाड़ी: ₹${w.wage}\nकुल दिन: ${wDays}\nकुल कमाई: ₹${wWage}\nखर्ची/एडवांस: ₹${wExp}\nबाकी पैसा: ₹${wBal}`
-            : `Attendance Summary - ${w.name}\nDaily Wage: ₹${w.wage}\nTotal Days: ${wDays}\nTotal Earned: ₹${wWage}\nKharchi/Adv: ₹${wExp}\nBalance: ₹${wBal}`;
-    }
-
-    function getWhatsAppUrl(id) {
-        const text = getSummaryText(id);
-        return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
-    }
-
-    function copyTextValue(text) {
-        if (!text) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(() => {
-                alert(isHindi ? 'कॉपी हो गया! अब WhatsApp में पेस्ट करें।' : 'Copied! Paste it in WhatsApp.');
-            }).catch(() => {
-                fallbackCopy(text);
+    function getWorkerStats(w) {
+        let totalDays = 0;
+        if (w.attendance) {
+            Object.values(w.attendance).forEach(v => {
+                if (v !== 'A') totalDays += Number(v);
             });
+        }
+        const earned = totalDays * (Number(w.wage) || 0);
+        const kharchi = Number(w.kharchi) || 0;
+        return { totalDays, earned, kharchi, balance: earned - kharchi };
+    }
+
+    function sendHisab(id) {
+        const w = workers.find(x => x.id === id);
+        if (!w) return;
+        const s = getWorkerStats(w);
+        const msg = `Assalam-u-Alaikum ${w.name},\nकुल दिन: ${s.totalDays}\nकुल कमाई: ₹${s.earned}\nकुल खर्ची: ₹${s.kharchi}\nबाकी पैसा: ₹${s.balance}`;
+        if (w.phone) {
+            window.open(`https://wa.me/91${w.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
         } else {
-            fallbackCopy(text);
+            alert(msg);
         }
     }
 
-    function copySummary(id) {
-        const text = getSummaryText(id);
-        copyTextValue(text);
-    }
+    function renderAll() {
+        const dt = dateInput.value;
+        const list = document.getElementById('workerList');
+        let presentToday = 0;
+        let sumDays = 0, sumEarned = 0, sumExpense = 0;
 
-    function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-            document.execCommand('copy');
-            alert(isHindi ? 'कॉपी हो गया! अब WhatsApp में पेस्ट करें।' : 'Copied! Paste it in WhatsApp.');
-        } catch {
-            alert(text);
-        }
-        document.body.removeChild(ta);
-    }
+        list.innerHTML = workers.map(w => {
+            const cur = (w.attendance && w.attendance[dt]) ? String(w.attendance[dt]) : '';
+            if (cur && cur !== 'A') presentToday++;
+            const s = getWorkerStats(w);
+            sumDays += s.totalDays;
+            sumEarned += s.earned;
+            sumExpense += s.kharchi;
 
-    function render() {
-        const selectedDate = datePicker.value;
-        let presentTodayCount = 0;
-        let grandTotalDays = 0;
-        let grandTotalWage = 0;
-        let grandTotalExp = 0;
-
-        workerList.innerHTML = '';
-        expWorkerSelect.innerHTML = `<option value="">${isHindi ? '-- मजदूर चुनें --' : '-- Select Worker --'}</option>`;
-
-        if (workers.length === 0) {
-            workerList.innerHTML = `<div class="empty">${isHindi ? 'कोई मजदूर नहीं है। ऊपर "+ मजदूर जोड़ें" दबाएं।' : 'No workers yet. Tap "+ Add Worker" above.'}</div>`;
-        }
-
-        workers.forEach(w => {
-            const opt = document.createElement('option');
-            opt.value = w.id;
-            opt.textContent = w.name;
-            expWorkerSelect.appendChild(opt);
-
-            const recToday = attendance.find(r => r.id === w.id && r.date === selectedDate);
-            const st = recToday ? recToday.status : '';
-            if (st && st !== 'A') presentTodayCount++;
-
-            const wDays = attendance
-                .filter(r => r.id === w.id)
-                .reduce((sum, r) => sum + (statusValue[r.status] || 0), 0);
-
-            const wWage = wDays * Number(w.wage);
-            const wExp = expenses
-                .filter(e => e.workerId === w.id)
-                .reduce((sum, e) => sum + Number(e.amount), 0);
-            const wBal = wWage - wExp;
-
-            grandTotalDays += wDays;
-            grandTotalWage += wWage;
-            grandTotalExp += wExp;
-
-            const waHref = getWhatsAppUrl(w.id);
-            const phoneClean = cleanPhone(w.phone);
-            const phoneLine = phoneClean ? ` • 📞 ${phoneClean}` : '';
-            const callBtnHtml = phoneClean
-                ? `<button class="tool-btn call" type="button" title="Call ${phoneClean}" onclick="callWorker('${phoneClean}')">📞 ${isHindi ? 'कॉल' : 'Call'}</button>`
-                : '';
-
-            const div = document.createElement('div');
-            div.className = 'worker-card';
-            div.innerHTML = `
+            return `
+            <div class="worker-card">
                 <div class="worker-top">
-                    <div class="worker-info">
-                        <h3>${w.name}</h3>
-                        <p>₹${w.wage} / ${isHindi ? 'दिन' : 'day'}${phoneLine}</p>
+                    <div>
+                        <div class="worker-name">${w.name}</div>
+                        <div class="worker-meta">₹${w.wage} / दिन • ${w.phone || ''}</div>
                     </div>
-                    <div class="top-tools">
-                        ${callBtnHtml}
-                        <a class="tool-btn wa" href="${waHref}" target="_blank" rel="noopener noreferrer">📲 ${isHindi ? 'हिसाब' : 'Share'}</a>
-                        <button class="tool-btn cp" type="button" onclick="copySummary('${w.id}')">📋</button>
-                        <button class="tool-btn" type="button" title="Edit" onclick="editWorker('${w.id}')">✏️</button>
-                        <button class="tool-btn" type="button" title="Delete" onclick="removeWorker('${w.id}')">✕</button>
+                    <div class="worker-actions">
+                        <button class="chip-btn chip-call" onclick="window.location.href='tel:${w.phone}'">📞 कॉल</button>
+                        <button class="chip-btn chip-hisab" onclick="sendHisab(${w.id})">हिसाब</button>
+                        <button class="chip-btn chip-del" onclick="deleteWorker(${w.id})">✕</button>
                     </div>
                 </div>
-                <div class="actions">
-                    <button class="btn-a ${st === 'A' ? 'active' : ''}" onclick="mark('${w.id}', 'A')">A</button>
-                    <button class="btn-hd ${st === 'HD' ? 'active' : ''}" onclick="mark('${w.id}', 'HD')">0.5</button>
-                    <button class="btn-p ${st === 'P' ? 'active' : ''}" onclick="mark('${w.id}', 'P')">1</button>
-                    <button class="btn-15 ${st === '1.5' ? 'active' : ''}" onclick="mark('${w.id}', '1.5')">1.5</button>
-                    <button class="btn-2 ${st === '2' ? 'active' : ''}" onclick="mark('${w.id}', '2')">2</button>
+                <div class="att-row">
+                    <button class="att-btn a-bg ${cur === 'A' ? 'selected' : ''}" onclick="markAtt(${w.id}, 'A')">A</button>
+                    <button class="att-btn half-bg ${cur === '0.5' ? 'selected' : ''}" onclick="markAtt(${w.id}, 0.5)">0.5</button>
+                    <button class="att-btn one-bg ${cur === '1' ? 'selected' : ''}" onclick="markAtt(${w.id}, 1)">1</button>
+                    <button class="att-btn onehalf-bg ${cur === '1.5' ? 'selected' : ''}" onclick="markAtt(${w.id}, 1.5)">1.5</button>
+                    <button class="att-btn two-bg ${cur === '2' ? 'selected' : ''}" onclick="markAtt(${w.id}, 2)">2</button>
                 </div>
-                <div class="worker-summary">
-                    <span>${isHindi ? 'दिन:' : 'Days:'} ${wDays}</span>
-                    <span>${isHindi ? 'कमाई:' : 'Earn:'} ₹${wWage}</span>
-                    <span style="color:#dc2626">${isHindi ? 'खर्ची:' : 'Adv:'} ₹${wExp}</span>
-                    <span style="color:#7c3aed">${isHindi ? 'बाकी:' : 'Bal:'} ₹${wBal}</span>
+                <div class="worker-footer">
+                    <span>दिन: ${s.totalDays}</span>
+                    <span class="text-green">कमाई: ₹${s.earned}</span>
+                    <span class="text-orange">खर्ची: ₹${s.kharchi}</span>
+                    <span class="text-blue">बाकी: ₹${s.balance}</span>
                 </div>
-            `;
-            workerList.appendChild(div);
-        });
+            </div>`;
+        }).join('');
+
+        document.getElementById('statWorkers').textContent = workers.length;
+        document.getElementById('statPresent').textContent = presentToday;
+        document.getElementById('statTotalDays').textContent = sumDays;
+        document.getElementById('statEarned').textContent = '₹' + sumEarned;
+        document.getElementById('statExpense').textContent = '₹' + sumExpense;
+        document.getElementById('statBalance').textContent = '₹' + (sumEarned - sumExpense);
+        updateBackupText();
+    }
+
+    function renderHistory() {
+        const container = document.getElementById('historyContainer');
+        if (workers.length === 0) {
+            container.innerHTML = '<div class="panel-card">कोई रिकॉर्ड नहीं है।</div>';
+            return;
+        }
+        container.innerHTML = workers.map(w => {
+            const entries = w.attendance ? Object.entries(w.attendance).sort((a,b) => b[0].localeCompare(a[0])) : [];
+            return `
+            <div class="panel-card">
+                <div style="font-weight:800; margin-bottom:6px;">${w.name}</div>
+                <div style="font-size:12px; color:#475569;">
+                    ${entries.length ? entries.map(([d,v]) => `<div>${d}: <strong>${v}</strong></div>`).join('') : 'कोई हाज़िरी दर्ज नहीं'}
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function openNotifications() {
+        document.getElementById('notifyBadge').style.display = 'none';
+        alert('कोई नई सूचना नहीं है। सभी रिकॉर्ड आपके फोन में सुरक्षित हैं।');
+    }
+
+    function shareInvite() {
+        const text = `Assalam-u-Alaikum! हाज़िरी और खर्ची/एडवांस का आसान हिसाब रखने के लिए 'मेरी हाज़िरी' ऐप इस्तेमाल करें:\n${window.location.href}`;
+        if (navigator.share) {
+            navigator.share({ title: 'मेरी हाज़िरी', text });
+        } else {
+            navigator.clipboard.writeText(text);
+            alert('इनवाइट लिंक कॉपी हो गया है!');
+        }
+    }
+
+    function backupData() {
+        const blob = new Blob([JSON.stringify(workers, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `meri-haziri-backup-${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        const nowStr = new Date().toLocaleString('en-IN');
+        localStorage.setItem('lb_last_backup', nowStr);
+        updateBackupText();
+    }
+
+    function restoreBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (Array.isArray(parsed)) {
+                    workers = parsed;
+                    saveData();
+                    renderAll();
+                    alert('बैकअप सफलतापूर्वक वापस आ गया!');
+                } else {
+                    alert('गलत बैकअप फाइल।');
+                }
+            } catch {
+                alert('फाइल पढ़ने में समस्या आई।');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function clearAllData() {
+        if (confirm('क्या आप वाकई सारा डेटा रीसेट करना चाहते हैं?')) {
+            localStorage.removeItem('lb_att_workers');
+            workers = [];
+            renderAll();
+        }
+    }
+
+    function toggleLang() {
+        isEng = !isEng;
+        document.getElementById('appTitle').textContent = isEng ? 'My Attendance' : 'मेरी हाज़िरी';
+        document.getElementById('lblDate').textContent = isEng ? 'Select Date:' : 'तारीख चुनें:';
+        document.getElementById('lblWorkers').textContent = isEng ? 'Workers' : 'मज़दूर';
+        document.getElementById('lblPresent').textContent = isEng ? 'Present' : 'आज हाज़िर';
+        document.getElementById('lblTotalDays').textContent = isEng ? 'Total Days' : 'कुल दिहाड़ी';
+        document.getElementById('lblEarned').textContent = isEng ? 'Earned' : 'कुल पैसा';
+        document.getElementById('lblExpense').textContent = isEng ? 'Expense' : 'कुल खर्ची';
+        document.getElementById('lblBalance').textContent = isEng ? 'Balance' : 'बाकी पैसा';
+        document.getElementById('btnAddWorker').textContent = isEng ? '+ Add Worker' : '+ मज़दूर जोड़ें';
+        document.getElementById('btnAddKharchi').textContent = isEng ? '+ Add Expense' : '+ खर्ची जोड़ें';
+        updateBackupText();
+    }
+
+    renderAll();
+</script>
+</body>
+</html>
+               totalDays += wDays;
+                totalEarned += wEarned;
+
+                const card = document.createElement('div');
+                card.className = 'worker-card';
+                card.innerHTML = `
+                    <div class="worker-top">
+                        <div class="worker-info">
+                            <h3>${w.name}</h3>
+                            <p>₹${w.wage || 0}/${isHindi ? 'दिन' : 'day'} ${w.phone ? ' • ' + w.phone : ''}</p>
+                        </div>
+                        <div class="top-tools">
+                            ${w.phone ? `<button class="tool-btn call" onclick="callWorker('${w.phone}')">📞</button>` : ''}
+                            <button class="tool-btn wa" onclick="sendWA('${w.id}')">WA</button>
+                            <button class="tool-btn cp" onclick="copySummary('${w.id}')">📋</button>
+                            <button class="tool-btn" onclick="editWorker('${w.id}')">✏️</button>
+                            <button class="tool-btn" onclick="deleteWorker('${w.id}')">🗑️</button>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn-a ${curStatus==='A'?'active':''}" onclick="setAttendance('${w.id}','A')">A</button>
+                        <button class="btn-hd ${curStatus==='HD'?'active':''}" onclick="setAttendance('${w.id}','HD')">0.5</button>
+                        <button class="btn-p ${curStatus==='P'?'active':''}" onclick="setAttendance('${w.id}','P')">1</button>
+                        <button class="btn-15 ${curStatus==='1.5'?'active':''}" onclick="setAttendance('${w.id}','1.5')">1.5</button>
+                        <button class="btn-2 ${curStatus==='2'?'active':''}" onclick="setAttendance('${w.id}','2')">2</button>
+                    </div>
+                    <div class="worker-summary">
+                        <span>${isHindi?'दिन':'Days'}: ${wDays}</span>
+                        <span style="color:#16a34a;">${isHindi?'कमाई':'Earned'}: ₹${wEarned}</span>
+                        <span style="color:#dc2626;">${isHindi?'खर्ची':'Exp'}: ₹${wExp}</span>
+                        <span style="color:#7c3aed;">${isHindi?'बाकी':'Bal'}: ₹${wBal}</span>
+                    </div>
+                `;
+                workerList.appendChild(card);
+
+                if (curStatus) {
+                    const aRow = document.createElement('div');
+                    aRow.className = 'exp-item';
+                    aRow.innerHTML = `<span><strong>${w.name}</strong> (${selDate})</span><span style="font-weight:bold; color:#2563eb;">${curStatus}</span>`;
+                    attHistList.appendChild(aRow);
+                }
+            });
+            if (!attHistList.innerHTML) {
+                attHistList.innerHTML = `<div class="empty">${isHindi ? 'इस तारीख की कोई हाज़िरी नहीं लगी है' : 'No attendance marked for this date'}</div>`;
+            }
+        }
+
+        document.getElementById('total-workers').textContent = workers.length;
+        document.getElementById('present-count').textContent = presentToday;
+        document.getElementById('total-days').textContent = totalDays;
+        document.getElementById('total-wage').textContent = `₹${totalEarned}`;
+        document.getElementById('total-exp').textContent = `₹${totalExp}`;
+        document.getElementById('total-bal').textContent = `₹${totalEarned - totalExp}`;
 
         expList.innerHTML = '';
         if (expenses.length === 0) {
-            expList.innerHTML = `<div style="font-size:13px; color:#64748b; text-align:center; padding:8px;">${isHindi ? 'अभी कोई खर्ची दर्ज नहीं है।' : 'No expenses recorded yet.'}</div>`;
+            expList.innerHTML = `<div class="empty">${isHindi ? 'अभी कोई खर्ची दर्ज नहीं है' : 'No kharchi recorded yet'}</div>`;
         } else {
             expenses.slice().reverse().forEach(e => {
                 const w = workers.find(wk => wk.id === e.workerId);
-                const wName = w ? w.name : (isHindi ? 'हटाया गया' : 'Deleted');
+                const wName = w ? w.name : (isHindi ? 'हटाया गया मजदूर' : 'Deleted Worker');
                 const row = document.createElement('div');
                 row.className = 'exp-item';
                 row.innerHTML = `
                     <div>
-                        <strong>${wName}</strong> (${e.date})
-                        ${e.note ? `<div style="color:#64748b; font-size:11px;">${e.note}</div>` : ''}
+                        <strong>${wName}</strong> <span style="color:#64748b; font-size:11px;">(${e.date})</span><br>
+                        <span style="color:#475569; font-size:12px;">${e.note || '-'}</span>
                     </div>
-                    <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="display:flex; align-items:center; gap:6px;">
                         <strong style="color:#dc2626;">₹${e.amount}</strong>
-                        <button onclick="removeExpense('${e.id}')" style="border:none; background:#f1f5f9; padding:3px 7px; border-radius:4px; color:#64748b; cursor:pointer;">✕</button>
+                        <button class="del-exp" onclick="deleteExpense('${e.id}')">✕</button>
                     </div>
                 `;
                 expList.appendChild(row);
             });
         }
-
-        document.getElementById('total-workers').textContent = workers.length;
-        document.getElementById('present-count').textContent = presentTodayCount;
-        document.getElementById('total-days').textContent = grandTotalDays;
-        document.getElementById('total-wage').textContent = '₹' + grandTotalWage;
-        document.getElementById('total-exp').textContent = '₹' + grandTotalExp;
-        document.getElementById('total-bal').textContent = '₹' + (grandTotalWage - grandTotalExp);
-
-        document.getElementById('title').textContent = isHindi ? 'मेरी हाज़िरी' : 'My Attendance';
-        document.getElementById('lbl-date').textContent = isHindi ? '📅 तारीख चुनें:' : '📅 Date:';
-        document.getElementById('lbl-w').textContent = isHindi ? 'मजदूर' : 'Workers';
-        document.getElementById('lbl-p').textContent = isHindi ? 'आज हाज़िर' : 'Present';
-        document.getElementById('lbl-td').textContent = isHindi ? 'कुल दिहाड़ी' : 'Total Days';
-        document.getElementById('lbl-tw').textContent = isHindi ? 'कुल पैसा' : 'Total Wage';
-        document.getElementById('lbl-te').textContent = isHindi ? 'कुल खर्ची' : 'Kharchi/Adv';
-        document.getElementById('lbl-tb').textContent = isHindi ? 'बाकी पैसा' : 'Balance';
-        document.getElementById('open-add-btn').textContent = isHindi ? '+ मजदूर जोड़ें' : '+ Add Worker';
-        document.getElementById('open-exp-btn').textContent = isHindi ? '+ खर्ची जोड़ें' : '+ Add Kharchi';
-        document.getElementById('form-e-title').textContent = isHindi ? 'खर्ची / एडवांस लिखें' : 'Add Kharchi / Advance';
-        document.getElementById('lbl-exp-hist').textContent = isHindi ? 'खर्ची / एडवांस की हिस्ट्री' : 'Kharchi / Advance History';
-        document.getElementById('lbl-backup').textContent = isHindi ? 'डेटा बैकअप और सुरक्षा' : 'Data Backup & Safety';
-        document.getElementById('btn-export').textContent = isHindi ? '⬇️ बैकअप सेव करें' : '⬇️ Export Backup';
-        document.getElementById('btn-import').textContent = isHindi ? '⬆️ बैकअप वापस लाएं' : '⬆️ Restore Backup';
-        document.getElementById('reminder-backup-btn').textContent = isHindi ? 'अभी सेव करें' : 'Save Now';
-        document.getElementById('backup-tip').innerHTML = isHindi
-            ? '💡 <strong>सलाह:</strong> बैकअप फ़ाइल (.json) डाउनलोड करके WhatsApp या Google Drive में सुरक्षित रखें। फोन बदलने पर नए फोन में "बैकअप वापस लाएं" दबाकर यही फ़ाइल चुनें।'
-            : '💡 <strong>Tip:</strong> Save the (.json) backup file in WhatsApp or Google Drive. On a new phone, tap "Restore Backup" and select that file.';
-        document.getElementById('save-btn').textContent = isHindi ? 'सेव करें' : 'Save';
-        document.getElementById('cancel-btn').textContent = isHindi ? 'रद्द करें' : 'Cancel';
-        document.getElementById('save-exp-btn').textContent = isHindi ? 'सेव करें' : 'Save';
-        document.getElementById('cancel-exp-btn').textContent = isHindi ? 'रद्द करें' : 'Cancel';
-
-        updateInviteUI();
-        updateBackupUI();
     }
 
-    document.getElementById('btn-invite').onclick = () => {
-        inviteBox.classList.toggle('show');
-    };
+    // Event Listeners
+    datePicker.addEventListener('change', render);
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+        isHindi = !isHindi;
+        settings.lang = isHindi ? 'hi' : 'en';
+        localStorage.setItem('app_settings', JSON.stringify(settings));
+        render();
+    });
+    document.getElementById('btn-invite').addEventListener('click', () => inviteBox.classList.toggle('show'));
+    document.getElementById('invite-cp-btn').addEventListener('click', () => copyTextValue(getInviteMessage()));
 
-    document.getElementById('invite-cp-btn').onclick = () => {
-        copyTextValue(getInviteMessage());
-    };
-
-    datePicker.onchange = render;
-
-    document.getElementById('open-add-btn').onclick = () => {
+    document.getElementById('open-add-btn').addEventListener('click', () => {
         document.getElementById('edit-worker-id').value = '';
         document.getElementById('worker-name').value = '';
-        document.getElementById('worker-wage').value = '';
+        document.getElementById('worker-wage').value = settings.defaultWage || '';
         document.getElementById('worker-phone').value = '';
         document.getElementById('form-w-title').textContent = isHindi ? 'नया मजदूर जोड़ें' : 'Add New Worker';
         expForm.classList.remove('show');
         addForm.classList.toggle('show');
-    };
-    document.getElementById('cancel-btn').onclick = () => addForm.classList.remove('show');
+    });
+    document.getElementById('cancel-btn').addEventListener('click', () => addForm.classList.remove('show'));
 
-    document.getElementById('open-exp-btn').onclick = () => {
-        if (workers.length === 0) {
-            alert(isHindi ? 'पहले कोई मजदूर जोड़ें!' : 'Add a worker first!');
-            return;
-        }
-        addForm.classList.remove('show');
-        expForm.classList.toggle('show');
-    };
-    document.getElementById('cancel-exp-btn').onclick = () => expForm.classList.remove('show');
-
-    document.getElementById('save-btn').onclick = () => {
+    document.getElementById('save-btn').addEventListener('click', () => {
         const editId = document.getElementById('edit-worker-id').value;
         const name = document.getElementById('worker-name').value.trim();
         let wage = document.getElementById('worker-wage').value.trim();
-        const phone = cleanPhone(document.getElementById('worker-phone').value.trim());
-        if (!name) {
-            alert(isHindi ? 'कृपया मजदूर का नाम लिखें' : 'Please enter worker name');
-            return;
-        }
-        if (wage === '') wage = '0';
+        const phone = document.getElementById('worker-phone').value.trim();
+        if (!name) return alert(isHindi ? 'नाम लिखना ज़रूरी है' : 'Name is required');
+        if (wage === '') wage = settings.defaultWage || '0';
 
         if (editId) {
             const w = workers.find(wk => wk.id === editId);
@@ -977,69 +1050,107 @@
         save();
         addForm.classList.remove('show');
         render();
-    };
+    });
 
-    document.getElementById('save-exp-btn').onclick = () => {
-        const workerId = expWorkerSelect.value;
-        const amount = document.getElementById('exp-amount').value.trim();
-        const note = document.getElementById('exp-note').value.trim();
-        if (!workerId || !amount) {
-            alert(isHindi ? 'मजदूर चुनें और रकम लिखें' : 'Select worker and enter amount');
-            return;
-        }
-        expenses.push({
-            id: Date.now().toString(),
-            workerId,
-            date: datePicker.value,
-            amount,
-            note
-        });
-        save();
+    document.getElementById('open-exp-btn').addEventListener('click', () => {
+        if (workers.length === 0) return alert(isHindi ? 'पहले कम से कम एक मजदूर जोड़ें' : 'Add at least one worker first');
         document.getElementById('exp-amount').value = '';
         document.getElementById('exp-note').value = '';
+        addForm.classList.remove('show');
+        expForm.classList.toggle('show');
+    });
+    document.getElementById('cancel-exp-btn').addEventListener('click', () => expForm.classList.remove('show'));
+
+    document.getElementById('save-exp-btn').addEventListener('click', () => {
+        const workerId = expWorkerSelect.value;
+        const amount = Number(document.getElementById('exp-amount').value);
+        const note = document.getElementById('exp-note').value.trim();
+        if (!workerId || !amount || amount <= 0) return alert(isHindi ? 'सही रकम लिखें' : 'Enter valid amount');
+        expenses.push({ id: Date.now().toString(), workerId, amount, note, date: datePicker.value });
+        save();
         expForm.classList.remove('show');
         render();
-    };
+    });
 
-    document.getElementById('btn-export').onclick = exportBackup;
-    document.getElementById('reminder-backup-btn').onclick = exportBackup;
-
-    document.getElementById('btn-import').onclick = () => {
-        document.getElementById('import-file').click();
-    };
-
-    document.getElementById('import-file').onchange = (e) => {
+    // Backup & Restore
+    document.getElementById('btn-export').addEventListener('click', exportBackup);
+    document.getElementById('reminder-backup-btn').addEventListener('click', exportBackup);
+    document.getElementById('btn-import').addEventListener('click', () => document.getElementById('import-file').click());
+    document.getElementById('import-file').addEventListener('change', e => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = (ev) => {
+        reader.onload = ev => {
             try {
-                const parsed = JSON.parse(ev.target.result);
-                if (parsed && Array.isArray(parsed.workers) && Array.isArray(parsed.attendance) && Array.isArray(parsed.expenses)) {
-                    workers = parsed.workers;
-                    attendance = parsed.attendance;
-                    expenses = parsed.expenses;
+                const data = JSON.parse(ev.target.result);
+                if (Array.isArray(data.workers)) {
+                    workers = data.workers;
+                    attendance = data.attendance || [];
+                    expenses = data.expenses || [];
+                    if (data.profile) profile = data.profile;
+                    if (data.settings) settings = data.settings;
+                    localStorage.setItem('user_profile', JSON.stringify(profile));
+                    localStorage.setItem('app_settings', JSON.stringify(settings));
                     save();
                     render();
                     alert(isHindi ? 'बैकअप सफलतापूर्वक वापस आ गया!' : 'Backup restored successfully!');
                 } else {
-                    alert(isHindi ? 'यह सही बैकअप फ़ाइल नहीं है!' : 'Invalid backup file structure!');
+                    alert(isHindi ? 'यह सही बैकअप फ़ाइल नहीं है।' : 'Invalid backup file.');
                 }
             } catch {
-                alert(isHindi ? 'फ़ाइल पढ़ने में दिक्कत हुई!' : 'Error reading file!');
+                alert(isHindi ? 'फ़ाइल पढ़ने में समस्या आई।' : 'Error reading file.');
             }
             e.target.value = '';
         };
         reader.readAsText(file);
-    };
+    });
 
-    document.getElementById('lang-toggle').onclick = () => {
-        isHindi = !isHindi;
+    // Profile / Settings / Contact Modal
+    document.getElementById('btn-profile').addEventListener('click', () => {
+        document.getElementById('prof-name').value = profile.name || '';
+        document.getElementById('prof-role').value = profile.role || 'ठेकेदार';
+        document.getElementById('prof-biz').value = profile.biz || '';
+        document.getElementById('prof-phone').value = profile.phone || '';
+        document.getElementById('set-default-wage').value = settings.defaultWage || '';
+        document.getElementById('set-lang').value = isHindi ? 'hi' : 'en';
+        profileModal.classList.add('show');
+    });
+    document.getElementById('close-modal').addEventListener('click', () => profileModal.classList.remove('show'));
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+    document.getElementById('save-profile-btn').addEventListener('click', () => {
+        profile = {
+            name: document.getElementById('prof-name').value.trim(),
+            role: document.getElementById('prof-role').value,
+            biz: document.getElementById('prof-biz').value.trim(),
+            phone: document.getElementById('prof-phone').value.trim()
+        };
+        localStorage.setItem('user_profile', JSON.stringify(profile));
+        alert(isHindi ? 'प्रोफ़ाइल सेव हो गई!' : 'Profile saved!');
+    });
+    document.getElementById('save-settings-btn').addEventListener('click', () => {
+        settings = {
+            defaultWage: document.getElementById('set-default-wage').value.trim(),
+            lang: document.getElementById('set-lang').value
+        };
+        isHindi = settings.lang !== 'en';
+        localStorage.setItem('app_settings', JSON.stringify(settings));
         render();
-    };
+        alert(isHindi ? 'सेटिंग्स सेव हो गईं!' : 'Settings saved!');
+    });
+
+    if (!lastBackupTime && workers.length > 0) {
+        reminderBanner.classList.add('show');
+    }
 
     render();
 </script>
-
 </body>
 </html>
+
