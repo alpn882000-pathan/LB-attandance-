@@ -2,498 +2,711 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>मेरी हाज़िरी - LB Attendance</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --blue: #2563eb;
-      --orange: #f97316;
-      --green: #16a34a;
-      --red: #dc2626;
-      --line: #e2e8f0;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-    body { background: var(--bg); color: var(--ink); padding-bottom: 80px; }
+    body {
+      background: #f4f6f9;
+      color: #1f2937;
+      padding-bottom: 85px;
+    }
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #f4f6f9;
+    }
+    /* Header */
+    .header {
+      background: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bell-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
 
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: #ffffff; border-bottom: 1px solid var(--line);
-      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;
+    /* Content */
+    .content {
+      padding: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: var(--blue); color: #fff; font-weight: bold; font-size: 1rem;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; cursor: pointer; flex-shrink: 0;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    header h1 { font-size: 1.1rem; }
-    
-    .top-actions { display: flex; align-items: center; gap: 8px; }
-    .btn-lang {
-      border: 1px solid var(--line); background: #f1f5f9; color: var(--ink);
-      border-radius: 20px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-    }
-    .btn-notify {
-      background: #fef3c7; border: 1px solid #fde68a; border-radius: 10px;
-      padding: 6px 10px; font-size: 0.95rem; cursor: pointer;
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
 
-    .container { max-width: 600px; margin: 0 auto; padding: 12px; }
+    /* Date Row */
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .date-row label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .date-row input[type="date"] {
+      padding: 6px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #111827;
+      background: #f9fafb;
+    }
 
-    .date-box {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-bottom: 12px;
     }
-    .date-box input {
-      border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 0.95rem;
+    .stat-box {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     }
+    .stat-val {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .c-blue { color: #1d4ed8; }
+    .c-green { color: #059669; }
+    .c-red { color: #dc2626; }
+    .c-orange { color: #d97706; }
 
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    /* Action Buttons */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .kpi {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 10px 6px; text-align: center;
-    }
-    .kpi .val { font-size: 1.1rem; font-weight: 800; }
-    .kpi .lbl { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
-    .c-blue { color: var(--blue); }
-    .c-orange { color: var(--orange); }
-    .c-green { color: var(--green); }
-    .c-red { color: var(--red); }
-
-    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .btn {
-      border: none; border-radius: 10px; padding: 11px; font-weight: 700;
-      font-size: 0.9rem; color: #fff; cursor: pointer; text-align: center;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
     }
-    .btn-blue { background: var(--blue); }
-    .btn-orange { background: var(--orange); }
-    .btn-gray { background: #64748b; }
+    .btn-blue { background: #1d4ed8; }
+    .btn-orange { background: #ea580c; }
 
+    /* Worker Card */
     .worker-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-      padding: 12px; margin-bottom: 10px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
-    .w-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .w-name { font-size: 1.05rem; font-weight: 700; }
-    .w-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .w-actions { display: flex; gap: 6px; }
-    .btn-sm {
-      border: none; border-radius: 6px; padding: 5px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    .worker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
     }
-    .call { background: #fef3c7; color: #92400e; }
-    .hisab { background: #dcfce7; color: #166534; }
-    .del { background: #fee2e2; color: #991b1b; }
+    .worker-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .worker-meta {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+    .worker-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .mini-call { background: #fef3c7; color: #b45309; }
+    .mini-hisab { background: #f3f4f6; color: #374151; }
+    .mini-del { background: #fee2e2; color: #dc2626; }
 
-    .att-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+    .att-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
     .att-btn {
-      border: 1px solid var(--line); border-radius: 8px; padding: 8px 0;
-      font-weight: 800; font-size: 0.85rem; cursor: pointer; text-align: center;
-      background: #f8fafc;
+      padding: 7px 0;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
     }
-    .att-btn[data-val="0"] { background: #fee2e2; color: #b91c1c; }
-    .att-btn[data-val="0.5"] { background: #fef3c7; color: #b45309; }
-    .att-btn[data-val="1"] { background: #dcfce7; color: #15803d; }
-    .att-btn[data-val="1.5"] { background: #dbeafe; color: #1d4ed8; }
-    .att-btn[data-val="2"] { background: #f3e8ff; color: #7e22ce; }
-    .att-btn.active { border: 2px solid var(--ink); transform: scale(0.97); }
+    .att-btn.active-A { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .att-btn.active-05 { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+    .att-btn.active-1 { background: #10b981; color: #fff; border-color: #10b981; }
+    .att-btn.active-15 { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .att-btn.active-2 { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
 
-    .w-foot {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      border-top: 1px dashed var(--line); padding-top: 8px; font-size: 0.85rem;
+    .worker-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 8px;
+      color: #4b5563;
     }
 
-    .footer-box {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 12px; text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 16px;
+    /* Footer / Backup */
+    .backup-bar {
+      text-align: center;
+      font-size: 12px;
+      color: #4b5563;
+      margin-top: 16px;
+      padding: 10px;
     }
-    .footer-links { display: flex; justify-content: center; gap: 12px; margin-bottom: 6px; }
-    .footer-links a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .backup-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .backup-links button {
+      background: none;
+      border: none;
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .creator-info {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
+    /* Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 0;
+      z-index: 50;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      color: #6b7280;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .nav-item.active {
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+    .nav-icon {
+      font-size: 18px;
+    }
 
-    .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-      align-items: center; justify-content: center; padding: 14px; z-index: 200;
-    }
-    .modal.open { display: flex; }
-    .modal-content { background: #fff; border-radius: 14px; padding: 16px; width: 100%; max-width: 400px; }
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .form-group input, .form-group select {
-      width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
-    }
-    .modal-btns { display: flex; gap: 8px; margin-top: 12px; }
-    .modal-btns .btn { flex: 1; }
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
 
-    nav.nav-bottom {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
-      background: #ffffff; border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-    nav.nav-bottom button {
-      border: none; background: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 14px;
+      padding: 16px;
     }
-    nav.nav-bottom button.active { color: var(--blue); }
+    .modal-box h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .modal-box input, .modal-box select {
+      width: 100%;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-gray {
+      background: #e5e7eb;
+      color: #111827;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="brand">
-      <div class="avatar" id="avatarBox" title="फोटो बदलें" onclick="selectAvatar()">
-        <span id="avatarText">अ</span>
-        <img id="avatarImage" alt="Profile">
+  <div class="app-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="logo-circle">अ</div>
+        <div class="app-title" id="appTitle">मेरी हाज़िरी</div>
       </div>
-      <h1 id="appTitle">मेरी हाज़िरी</h1>
-    </div>
-    <div class="top-actions">
-      <button class="btn-lang" onclick="toggleLang()">English / हिंदी</button>
-      <button class="btn-notify" onclick="switchTab('inbox')">🔔</button>
-    </div>
-    <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="onFileSelected(event)">
-  </header>
-
-  <div class="container">
-    <div class="date-box">
-      <label id="dateLabel" style="font-weight:700;">📅 तारीख चुनें:</label>
-      <input type="date" id="dateInput" onchange="render()">
+      <div class="header-right">
+        <button class="lang-btn" onclick="toggleLang()">English / हिंदी</button>
+        <button class="bell-btn" onclick="alert('कोई नई सूचना नहीं है')">🔔</button>
+      </div>
     </div>
 
-    <section id="tab-home" class="panel active">
-      <div class="kpi-grid">
-        <div class="kpi"><div class="val c-blue" id="kWorkers">0</div><div class="lbl">मज़दूर</div></div>
-        <div class="kpi"><div class="val c-blue" id="kPresent">0</div><div class="lbl">आज हाज़िर</div></div>
-        <div class="kpi"><div class="val c-blue" id="kDays">0</div><div class="lbl">कुल दिहाड़ी</div></div>
-        <div class="kpi"><div class="val c-green" id="kEarned">₹0</div><div class="lbl">कुल पैसा</div></div>
-        <div class="kpi"><div class="val c-orange" id="kExp">₹0</div><div class="lbl">कुल खर्ची</div></div>
-        <div class="kpi"><div class="val c-red" id="kBal">₹0</div><div class="lbl">बाकी पैसा</div></div>
+    <div class="content">
+      <!-- HOME VIEW -->
+      <div id="view-home" class="view active">
+        <div class="card date-row">
+          <label for="attDate">📅 तारीख चुनें:</label>
+          <input type="date" id="attDate" onchange="render()" />
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-val c-blue" id="sumWorkers">0</div>
+            <div class="stat-label">मज़दूर</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val c-blue" id="sumPresent">0</div>
+            <div class="stat-label">आज हाज़िर</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val c-blue" id="sumUnits">0</div>
+            <div class="stat-label">कुल दिहाड़ी</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val c-green" id="sumEarned">₹0</div>
+            <div class="stat-label">कुल पैसा</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val c-red" id="sumExp">₹0</div>
+            <div class="stat-label">कुल खर्ची</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val c-blue" id="sumBal">₹0</div>
+            <div class="stat-label">बाकी पैसा</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-blue" onclick="openWorkerModal()">+ मज़दूर जोड़ें</button>
+          <button class="btn btn-orange" onclick="openExpModal()">+ खर्ची जोड़ें</button>
+        </div>
+
+        <div id="workerList"></div>
+
+        <div class="backup-bar">
+          <div class="backup-links">
+            <button onclick="backupData()">💾 बैकअप लें</button>
+            <button onclick="restoreData()">📂 रिस्टोर करें</button>
+            <button onclick="alert('संपर्क: 8560058101 | alpn882000@gmail.com')">📞 Contact Us</button>
+          </div>
+          <div id="backupStatus">आखिरी बैकअप: अभी तक नहीं लिया गया</div>
+          <div class="creator-info">Creator: Afzal Pathan | 8560058101 | alpn882000@gmail.com</div>
+        </div>
       </div>
 
-      <div class="action-row">
-        <button class="btn btn-blue" onclick="openWorkerModal()">+ मज़दूर जोड़ें</button>
-        <button class="btn btn-orange" onclick="openExpenseModal()">+ खर्ची जोड़ें</button>
+      <!-- HISTORY VIEW -->
+      <div id="view-history" class="view">
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">📜 हाज़िरी और खर्ची हिस्ट्री</h3>
+          <div id="historyList">कोई रिकॉर्ड नहीं है</div>
+        </div>
       </div>
 
-      <div id="workerList"></div>
-    </section>
-
-    <section id="tab-history" class="panel">
-      <h2 style="font-size:1rem;margin-bottom:10px;">हिस्ट्री</h2>
-      <div id="historyList" style="font-size:0.85rem;"></div>
-    </section>
-
-    <section id="tab-inbox" class="panel">
-      <h2 style="font-size:1rem;margin-bottom:8px;">इनबॉक्स</h2>
-      <p style="color:var(--muted);font-size:0.9rem;">कोई नया संदेश नहीं है.</p>
-    </section>
-
-    <section id="tab-more" class="panel">
-      <h2 style="font-size:1rem;margin-bottom:10px;">सेटिंग्स व बैकअप</h2>
-      <div style="display:flex;gap:8px;">
-        <button class="btn btn-blue" onclick="backupData()">💾 बैकअप लें</button>
-        <button class="btn btn-orange" onclick="restoreData()">📂 रिस्टोर</button>
+      <!-- INBOX VIEW -->
+      <div id="view-inbox" class="view">
+        <div class="card">
+          <h3>📥 इनबॉक्स / सूचनाएं</h3>
+          <p style="margin-top:8px; font-size:14px; color:#6b7280;">यहाँ आपको सभी ज़रूरी अपडेट और रिमाइंडर दिखेंगे।</p>
+        </div>
       </div>
-    </section>
 
-    <div class="footer-box">
-      <div class="footer-links">
-        <a href="#" onclick="backupData();return false;">💾 बैकअप लें</a>
-        <a href="#" onclick="restoreData();return false;">📂 रिस्टोर करें</a>
-        <a href="tel:8560058101">📞 Contact Us</a>
+      <!-- MORE VIEW -->
+      <div id="view-more" class="view">
+        <div class="card">
+          <h3>⚙️ अन्य सेटिंग्स</h3>
+          <p style="margin-top:8px; font-size:14px; color:#4b5563;">ऐप: LB Attendance (मेरी हाज़िरी)</p>
+          <p style="margin-top:4px; font-size:14px; color:#4b5563;">निर्माता: Afzal Pathan</p>
+          <button class="btn btn-blue" style="margin-top:12px; width:100%;" onclick="backupData()">💾 डेटा बैकअप डाउनलोड करें</button>
+        </div>
       </div>
-      <div id="backupStatus" style="margin-bottom:4px;">आखिरी बैकअप: अभी तक नहीं लिया गया</div>
-      <div>Creator: Afzal Pathan | 8560058101 | alpn882000@gmail.com</div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>
+        <span>होम</span>
+      </button>
+      <button class="nav-item" id="nav-history" onclick="switchTab('history')">
+        <span class="nav-icon">📜</span>
+        <span>हिस्ट्री</span>
+      </button>
+      <button class="nav-item" id="nav-inbox" onclick="switchTab('inbox')">
+        <span class="nav-icon">💬</span>
+        <span>इनबॉक्स</span>
+      </button>
+      <button class="nav-item" id="nav-more" onclick="switchTab('more')">
+        <span class="nav-icon">⋮</span>
+        <span>मोर</span>
+      </button>
     </div>
   </div>
 
-  <nav class="nav-bottom">
-    <button id="nav-home" class="active" onclick="switchTab('home')">🏠<span>होम</span></button>
-    <button id="nav-history" onclick="switchTab('history')">📋<span>हिस्ट्री</span></button>
-    <button id="nav-inbox" onclick="switchTab('inbox')">💬<span>इनबॉक्स</span></button>
-    <button id="nav-more" onclick="switchTab('more')">⚙️<span>मोर</span></button>
-  </nav>
-
-  <!-- Modals -->
-  <div class="modal" id="workerModal">
-    <div class="modal-content">
-      <h3 style="margin-bottom:10px;">नया मज़दूर जोड़ें</h3>
-      <div class="form-group"><label>नाम</label><input type="text" id="wName"></div>
-      <div class="form-group"><label>रोज़ाना मज़दूरी (₹)</label><input type="number" id="wWage"></div>
-      <div class="form-group"><label>फ़ोन नंबर</label><input type="tel" id="wPhone"></div>
+  <!-- Add Worker Modal -->
+  <div class="modal-bg" id="workerModal">
+    <div class="modal-box">
+      <h3>नया मज़दूर जोड़ें</h3>
+      <input type="text" id="wName" placeholder="मज़दूर का नाम" />
+      <input type="number" id="wWage" placeholder="दिहाड़ी रेट (₹)" />
+      <input type="tel" id="wPhone" placeholder="मोबाइल नंबर" />
       <div class="modal-btns">
-        <button class="btn btn-blue" onclick="saveWorker()">जोड़ें</button>
-        <button class="btn btn-gray" onclick="closeModal('workerModal')">बंद</button>
+        <button class="btn-gray" onclick="closeModals()">रद्द करें</button>
+        <button class="btn btn-blue" onclick="addWorker()">सेव करें</button>
       </div>
     </div>
   </div>
 
-  <div class="modal" id="expenseModal">
-    <div class="modal-content">
-      <h3 style="margin-bottom:10px;">खर्ची जोड़ें</h3>
-      <div class="form-group"><label>मज़दूर चुनें</label><select id="eWorker"></select></div>
-      <div class="form-group"><label>रकम (₹)</label><input type="number" id="eAmt"></div>
-      <div class="form-group"><label>नोट</label><input type="text" id="eNote"></div>
+  <!-- Add Expense Modal -->
+  <div class="modal-bg" id="expModal">
+    <div class="modal-box">
+      <h3>खर्ची जोड़ें</h3>
+      <select id="eWorker"></select>
+      <input type="number" id="eAmount" placeholder="रकम (₹)" />
       <div class="modal-btns">
-        <button class="btn btn-orange" onclick="saveExpense()">जोड़ें</button>
-        <button class="btn btn-gray" onclick="closeModal('expenseModal')">बंद</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="hisabModal">
-    <div class="modal-content">
-      <h3 id="hisabTitle" style="margin-bottom:10px;">हिसाब</h3>
-      <div id="hisabBody" style="max-height:60vh;overflow-y:auto;font-size:0.85rem;"></div>
-      <div class="modal-btns">
-        <button class="btn btn-gray" onclick="closeModal('hisabModal')">बंद</button>
+        <button class="btn-gray" onclick="closeModals()">रद्द करें</button>
+        <button class="btn btn-orange" onclick="addExp()">सेव करें</button>
       </div>
     </div>
   </div>
 
   <script>
-    const K_WORKERS = "lb_workers";
-    const K_ATT = "lb_att";
-    const K_EXP = "lb_exp";
-    const K_PROF = "lb_prof";
+    const KEY_D = "lb_att_data_v1";
+    const KEY_B = "lb_backup_time";
 
-    let workers = JSON.parse(localStorage.getItem(K_WORKERS)) || [
-      { id: "w1", name: "Shahnawaz", wage: 700, phone: "9798131883" },
-      { id: "w2", name: "Afzal Pathan", wage: 1000, phone: "8560058101" }
-    ];
-    let att = JSON.parse(localStorage.getItem(K_ATT)) || {};
-    let exp = JSON.parse(localStorage.getItem(K_EXP)) || {};
+    let workers = [];
+    let daysData = {};
+    let expData = {};
     let isHindi = true;
 
-    document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10);
+    function loadData() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY_D) || "null");
+        if (raw && Array.isArray(raw.workers)) {
+          workers = raw.workers;
+          daysData = raw.att || {};
+          expData = raw.exp || {};
+        } else {
+          workers = [
+            { id: "w1", name: "Shahnawaz", wage: 700, phone: "9798313883" },
+            { id: "w2", name: "Afzal Pathan", wage: 1000, phone: "8560058101" }
+          ];
+        }
+      } catch (e) {
+        workers = [];
+        daysData = {};
+        expData = {};
+      }
+    }
 
     function saveData() {
-      localStorage.setItem(K_WORKERS, JSON.stringify(workers));
-      localStorage.setItem(K_ATT, JSON.stringify(att));
-      localStorage.setItem(K_EXP, JSON.stringify(exp));
+      localStorage.setItem(KEY_D, JSON.stringify({ workers, att: daysData, exp: expData }));
     }
 
-    function loadProfile() {
-      const data = localStorage.getItem(K_PROF);
-      const img = document.getElementById("avatarImage");
-      const txt = document.getElementById("avatarText");
-      if (data) {
-        img.src = data;
-        img.style.display = "block";
-        txt.style.display = "none";
-      }
+    function getToday() {
+      return new Date().toISOString().split("T")[0];
     }
 
-    function selectAvatar() { document.getElementById("fileInput").click(); }
-
-    function onFileSelected(e) {
-      if (e.target.files && e.target.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-          localStorage.setItem(K_PROF, evt.target.result);
-          loadProfile();
-        };
-        reader.readAsDataURL(e.target.files[0]);
-      }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
     }
 
-    function toggleLang() {
-      isHindi = !isHindi;
-      document.getElementById("appTitle").textContent = isHindi ? "मेरी हाज़िरी" : "My Attendance";
+    function setAtt(wid, val) {
+      const d = document.getElementById("attDate").value;
+      if (!daysData[d]) daysData[d] = {};
+      daysData[d][wid] = val;
+      saveData();
       render();
     }
 
-    function switchTab(id) {
-      ["home", "history", "inbox", "more"].forEach(t => {
-        document.getElementById("nav-" + t).classList.toggle("active", t === id);
-        document.getElementById("tab-" + t).classList.toggle("active", t === id);
+    function getWorkerTotals(wid, wage) {
+      let days = 0, exp = 0;
+      Object.values(daysData).forEach(obj => {
+        if (obj[wid] && obj[wid] !== "A") days += Number(obj[wid]);
       });
-      if (id === "history") renderHistory();
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function openWorkerModal() {
-      document.getElementById("wName").value = "";
-      document.getElementById("wWage").value = "";
-      document.getElementById("wPhone").value = "";
-      openModal("workerModal");
-    }
-
-    function saveWorker() {
-      const name = document.getElementById("wName").value.trim();
-      const wage = Number(document.getElementById("wWage").value);
-      const phone = document.getElementById("wPhone").value.trim();
-      if (!name || !wage) return;
-      workers.push({ id: "w_" + Date.now(), name, wage, phone });
-      saveData();
-      closeModal("workerModal");
-      render();
-    }
-
-    function openExpenseModal(wId) {
-      const sel = document.getElementById("eWorker");
-      sel.innerHTML = workers.map(w => `<option value="${w.id}">${w.name}</option>`).join("");
-      if (wId) sel.value = wId;
-      document.getElementById("eAmt").value = "";
-      document.getElementById("eNote").value = "";
-      openModal("expenseModal");
-    }
-
-    function saveExpense() {
-      const d = document.getElementById("dateInput").value;
-      const wId = document.getElementById("eWorker").value;
-      const amt = Number(document.getElementById("eAmt").value);
-      const note = document.getElementById("eNote").value.trim();
-      if (!d || !wId || !amt) return;
-      exp[d] = exp[d] || {};
-      exp[d][wId] = exp[d][wId] || [];
-      exp[d][wId].push({ amt, note });
-      saveData();
-      closeModal("expenseModal");
-      render();
-    }
-
-    function setAtt(wId, val) {
-      const d = document.getElementById("dateInput").value;
-      att[d] = att[d] || {};
-      att[d][wId] = val;
-      saveData();
-      render();
-    }
-
-    function deleteWorker(wId) {
-      workers = workers.filter(w => w.id !== wId);
-      saveData();
-      render();
-    }
-
-    function getExp(d, wId) {
-      const list = (exp[d] && exp[d][wId]) || [];
-      return list.reduce((sum, item) => sum + Number(item.amt || 0), 0);
-    }
-
-    function openHisab(wId) {
-      const w = workers.find(x => x.id === wId);
-      if (!w) return;
-      let totalDays = 0, totalEarned = 0, totalSpent = 0;
-      let html = "";
-      const dates = Array.from(new Set(Object.keys(att).concat(Object.keys(exp)))).sort().reverse();
-      
-      dates.forEach(d => {
-        const dv = Number((att[d] && att[d][wId]) || 0);
-        const xv = getExp(d, wId);
-        if (dv || xv) {
-          const ev = dv * Number(w.wage || 0);
-          totalDays += dv; totalEarned += ev; totalSpent += xv;
-          html += `<div style="padding:6px 0; border-bottom:1px solid #eee;">
-            <b>${d}</b> — दिन: ${dv} | कमाई: ₹${ev} | खर्ची: ₹${xv}
-          </div>`;
-        }
+      Object.values(expData).forEach(obj => {
+        if (obj[wid]) exp += Number(obj[wid]);
       });
-      
-      document.getElementById("hisabTitle").textContent = w.name + " — हिसाब";
-      document.getElementById("hisabBody").innerHTML = `
-        <div style="background:#f1f5f9; padding:8px; border-radius:8px; margin-bottom:8px;">
-          <b>कुल दिन:</b> ${totalDays} | <b>कमाई:</b> ₹${totalEarned} | <b>खर्ची:</b> ₹${totalSpent} | <b>बाकी:</b> ₹${totalEarned - totalSpent}
-        </div>
-        ${html || "कोई पुराना हिसाब नहीं है."}
-      `;
-      openModal("hisabModal");
+      const earn = days * Number(wage);
+      return { days, earn, exp, bal: earn - exp };
     }
 
     function render() {
-      const d = document.getElementById("dateInput").value;
+      const d = document.getElementById("attDate").value || getToday();
+      const todayAtt = daysData[d] || {};
+      const todayExp = expData[d] || {};
+
+      let present = 0, units = 0, totalEarn = 0, totalExp = 0;
+      workers.forEach(w => {
+        const a = todayAtt[w.id];
+        if (a && a !== "A") {
+          present += 1;
+          units += Number(a);
+        }
+        const t = getWorkerTotals(w.id, w.wage);
+        totalEarn += t.earn;
+        totalExp += t.exp;
+      });
+
+      document.getElementById("sumWorkers").textContent = workers.length;
+      document.getElementById("sumPresent").textContent = present;
+      document.getElementById("sumUnits").textContent = units;
+      document.getElementById("sumEarned").textContent = "₹" + totalEarn;
+      document.getElementById("sumExp").textContent = "₹" + totalExp;
+      document.getElementById("sumBal").textContent = "₹" + (totalEarn - totalExp);
+
       const list = document.getElementById("workerList");
-      let present = 0, totalDays = 0, totalEarned = 0, totalSpent = 0;
-
-      const items = ["A", "0.5", "1", "1.5", "2"];
-
       list.innerHTML = workers.map(w => {
-        const val = Number((att[d] && att[d][w.id]) || 0);
-        const earned = val * Number(w.wage || 0);
-        const spent = getExp(d, w.id);
-        const bal = earned - spent;
-
-        if (val > 0) present++;
-        totalDays += val;
-        totalEarned += earned;
-        totalSpent += spent;
-
-        const pills = items.map(lvl => {
-          const vNum = parseFloat(lvl);
-          const active = val === vNum ? "active" : "";
-          return `<button class="att-btn ${active}" data-val="${lvl}" onclick="setAtt('${w.id}', ${vNum})">${lvl}</button>`;
-        }).join("");
-
+        const a = todayAtt[w.id];
+        const t = getWorkerTotals(w.id, w.wage);
+        const balClass = t.bal < 0 ? "c-red" : "c-blue";
         return `
           <div class="worker-card">
-            <div class="w-head">
+            <div class="worker-top">
               <div>
-                <div class="w-name">${w.name}</div>
-                <div class="w-sub">₹${w.wage} / दिन • ${w.phone || ''}</div>
+                <div class="worker-name">${esc(w.name)}</div>
+                <div class="worker-meta">₹${w.wage} / दिन • ${esc(w.phone)}</div>
               </div>
-              <div class="w-actions">
-                ${w.phone ? `<a class="btn-sm call" href="tel:${w.phone}">📞 कॉल</a>` : ''}
-                <button class="btn-sm hisab" onclick="openHisab('${w.id}')">हिसाब</button>
-                <button class="btn-sm del" onclick="deleteWorker('${w.id}')">✕</button>
+              <div class="worker-actions">
+                <a class="mini-btn mini-call" href="tel:${esc(w.phone)}">कॉल</a>
+                <button class="mini-btn mini-hisab" onclick="showHisab('${w.id}')">हिसाब</button>
+                <button class="mini-btn mini-del" onclick="delWorker('${w.id}')">×</button>
               </div>
             </div>
-            <div class="att-grid">${pills}</div>
-            <div class="w-foot">
-              <span>दिन: <b>${val}</b></span>
-              <span class="c-green">कमाई: <b>₹${earned}</b></span>
-              <span class="c-orange">खर्ची: <b>₹${spent}</b></span>
-              <span class="${bal < 0 ? 'c-red' : 'c-blue'}">बाकी: <b>₹${bal}</b></span>
+            <div class="att-row">
+              <button class="att-btn ${a === 'A' ? 'active-A' : ''}" onclick="setAtt('${w.id}','A')">A</button>
+              <button class="att-btn ${a == 0.5 ? 'active-05' : ''}" onclick="setAtt('${w.id}',0.5)">0.5</button>
+              <button class="att-btn ${a == 1 ? 'active-1' : ''}" onclick="setAtt('${w.id}',1)">1</button>
+              <button class="att-btn ${a == 1.5 ? 'active-15' : ''}" onclick="setAtt('${w.id}',1.5)">1.5</button>
+              <button class="att-btn ${a == 2 ? 'active-2' : ''}" onclick="setAtt('${w.id}',2)">2</button>
+            </div>
+            <div class="worker-bottom">
+              <span>दिन: <b>${t.days}</b></span>
+              <span class="c-green">कमाई: <b>₹${t.earn}</b></span>
+              <span class="c-red">खर्ची: <b>₹${t.exp}</b></span>
+              <span class="${balClass}">बाकी: <b>₹${t.bal}</b></span>
             </div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("kWorkers").textContent = workers.length;
-      document.getElementById("kPresent").textContent = present;
-      document.getElementById("kDays").textContent = totalDays;
-      document.getElementById("kEarned").textContent = "₹" + totalEarned;
-      document.getElementById("kExp").textContent = "₹" + totalSpent;
-      document.getElementById("kBal").textContent = "₹" + (totalEarned - totalSpent);
+      updateBackupStatus();
+      renderHistory();
+    }
+
+    function openWorkerModal() {
+      document.getElementById("workerModal").classList.add("open");
+    }
+
+    function openExpModal() {
+      const sel = document.getElementById("eWorker");
+      sel.innerHTML = workers.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join("");
+      document.getElementById("expModal").classList.add("open");
+    }
+
+    function closeModals() {
+      document.getElementById("workerModal").classList.remove("open");
+      document.getElementById("expModal").classList.remove("open");
+    }
+
+    function addWorker() {
+      const name = document.getElementById("wName").value.trim();
+      const wage = Number(document.getElementById("wWage").value) || 0;
+      const phone = document.getElementById("wPhone").value.trim();
+      if (!name || wage <= 0) return alert("नाम और सही दिहाड़ी रेट डालें");
+      workers.push({ id: "w" + Date.now(), name, wage, phone });
+      saveData();
+      document.getElementById("wName").value = "";
+      document.getElementById("wWage").value = "";
+      document.getElementById("wPhone").value = "";
+      closeModals();
+      render();
+    }
+
+    function addExp() {
+      const wid = document.getElementById("eWorker").value;
+      const amt = Number(document.getElementById("eAmount").value) || 0;
+      const d = document.getElementById("attDate").value || getToday();
+      if (!wid || amt <= 0) return alert("सही रकम डालें");
+      if (!expData[d]) expData[d] = {};
+      expData[d][wid] = (Number(expData[d][wid]) || 0) + amt;
+      saveData();
+      document.getElementById("eAmount").value = "";
+      closeModals();
+      render();
+    }
+
+    function delWorker(wid) {
+      if (!confirm("क्या आप इस मज़दूर को हटाना चाहते हैं?")) return;
+      workers = workers.filter(w => w.id !== wid);
+      saveData();
+      render();
+    }
+
+    function showHisab(wid) {
+      const w = workers.find(x => x.id === wid);
+      if (!w) return;
+      const t = getWorkerTotals(w.id, w.wage);
+      alert(`${w.name}\nकुल दिन: ${t.days}\nकुल कमाई: ₹${t.earn}\nकुल खर्ची: ₹${t.exp}\nबाकी: ₹${t.bal}`);
+    }
+
+    function updateBackupStatus() {
+      const time = localStorage.getItem(KEY_B);
+      const statusText = time
+        ? "आखिरी बैकअप: " + time
+        : "आखिरी बैकअप: अभी तक नहीं लिया गया";
+      document.getElementById("backupStatus").textContent = statusText;
     }
 
     function renderHistory() {
-      const dates = Array.from(new Set(Object.keys(att).concat(Object.keys(exp)))).sort().reverse();
-      const list = document.getElementById("historyList");
-      if (!dates.length) { list.innerHTML = "कोई रिकॉर्ड नहीं है."; return; }
-      list.innerHTML = dates.map(d => {
-        let e = 0, s = 0;
+      const dates = Array.from(new Set(Object.keys(daysData).concat(Object.keys(expData)))).sort().reverse();
+      const box = document.getElementById("historyList");
+      if (!dates.length) {
+        box.textContent = "कोई रिकॉर्ड नहीं है";
+        return;
+      }
+      box.innerHTML = dates.map(d => {
+        let e = 0, x = 0;
         workers.forEach(w => {
-          e += Number((att[d] && att[d][w.id]) || 0) * Number(w.wage || 0);
-          s += getExp(d, w.id);
+          const a = (daysData[d] && daysData[d][w.id]) || 0;
+          if (a !== "A") e += Number(a) * Number(w.wage);
+          x += Number((expData[d] && expData[d][w.id]) || 0);
         });
-        return `<div style="padding:8px 0; border-bottom:1px solid #eee;"><b>${d}</b> — कमाई: ₹${e} | खर्ची: ₹${s} | बाकी: ₹${e - s}</div>`;
+        return `<div style="padding:8px 0; border-bottom:1px solid #eee; font-size:13px;">
+          <b>${esc(d)}</b> — कमाई: ₹${e} | खर्ची: ₹${x} | बाकी: ₹${e - x}
+        </div>`;
       }).join("");
     }
 
     function backupData() {
-      const data = JSON.stringify({ workers, att, exp });
-      const blob = new Blob([data], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ workers, att: daysData, exp: expData })], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "lb-attendance.json";
+      a.download = "lb-attendance-backup.json";
       a.click();
-      localStorage.setItem("lb_backup_time", new Date().toLocaleString());
+      URL.revokeObjectURL(url);
+      localStorage.setItem(KEY_B, new Date().toLocaleString("hi-IN"));
       updateBackupStatus();
     }
 
@@ -504,17 +717,17 @@
       input.onchange = () => {
         if (!input.files[0]) return;
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onload = e => {
           try {
             const data = JSON.parse(e.target.result);
-            if(data.workers) workers = data.workers;
-            if(data.att) att = data.att;
-            if(data.exp) exp = data.exp;
+            if (Array.isArray(data.workers)) workers = data.workers;
+            if (data.att) daysData = data.att;
+            if (data.exp) expData = data.exp;
             saveData();
             render();
             alert("डेटा रिस्टोर हो गया!");
-          } catch(err) {
-            alert("रिस्टोर फेल हो गया.");
+          } catch (err) {
+            alert("रिस्टोर फेल हो गया।");
           }
         };
         reader.readAsText(input.files[0]);
@@ -522,60 +735,26 @@
       input.click();
     }
 
-    function updateBackupStatus() {
-      const time = localStorage.getItem("lb_backup_time");
-      document.getElementById("backupStatus").textContent = time
-        ? "आखिरी बैकअप: " + time
-        : "आखिरी बैकअप: अभी तक नहीं लिया गया";
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.getElementById("nav-" + tab).classList.add("active");
     }
 
-    loadProfile();
-    updateBackupStatus();
+    function toggleLang() {
+      isHindi = !isHindi;
+      document.getElementById("appTitle").textContent = isHindi ? "मेरी हाज़िरी" : "LB Attendance";
+    }
+
+    // Init
+    document.getElementById("attDate").value = getToday();
+    loadData();
     render();
   </script>
 </body>
 </html>
-;
-    }
-
-    loadProfile();
-    updateBackupStatus();
-    render();
-  </script>
-</body>
-</html>
-ll;
-      kBal.className = "val " + (balAll < 0 ? "c-red" : "c-blue");
-
-      const lastB = localStorage.getItem(KEY_B);
-      document.getElementById("backupStatus").textContent = lastB
-        ? "आखिरी बैकअप: " + lastB
-        : "आखिरी बैकअप: अभी तक नहीं लिया गया";
-    }
-
-    function renderHistory() {
-      const dates = Array.from(new Set(Object.keys(daysData).concat(Object.keys(expData)))).sort().reverse();
-      const box = document.getElementById("historyList");
-      if (!dates.length) { box.textContent = "कोई रिकॉर्ड नहीं है।"; return; }
-      box.innerHTML = dates.map(d => {
-        let e = 0, x = 0;
-        workers.forEach(w => {
-          e += Number((daysData[d] && daysData[d][w.id]) || 0) * Number(w.wage || 0);
-          x += getWorkerExpForDate(d, w.id);
-        });
-        return '<div style="padding:8px 0;border-bottom:1px solid var(--line);"><b>' + esc(d) + '</b> — कमाई: ₹' + e + ' | खर्ची: ₹' + x + ' | बाकी: ₹' + (e - x) + '</div>';
-      }).join("");
-    }
-
-    function backupData() {
-      const blob = new Blob([JSON.stringify({ workers, daysData, expData }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "lb-attendance-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      localStorage.setItem(KEY_B, new Date().toLocaleString("hi-IN"));
+alStorage.setItem(KEY_B, new Date().toLocaleString("hi-IN"));
       render();
     }
 
